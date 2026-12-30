@@ -1,35 +1,39 @@
-# 🎓 班級教學 Gemini Gems 技能分享庫
+# 🎓 班級教學 Gemini 技能（Skills）分享庫
 
-> **專為網頁版 Gemini (`gemini.google.com`) 設計的 9 大班級教學實戰提示詞寶典**  
-> 免寫程式、免裝外掛，老師只要複製系統提示詞貼入 **Gemini Gems**，即可立刻擁有一支全能班級教學助教團隊！
+> **專為新版網頁版 Gemini（`gemini.google.com` → 自訂 → 技能 Skills）打造的 9 大班級教學實戰技能包**  
+> 嚴格遵守公開 **`SKILL.md` 標準格式**（零可執行腳本、100% 通過安全掃描），支援**一鍵下載 `.zip` 直接上傳匯入**，也支援手動三欄位快速建立！
 
-🌐 **線上技能分享網頁（支援分類篩選、一鍵複製、下載手冊）**：  
+🌐 **線上技能分享網頁（支援分類篩選、一鍵下載 `.zip`、三欄位複製）**：  
 👉 **[https://ted710317-cloud.github.io/gemini-teaching-gems/](https://ted710317-cloud.github.io/gemini-teaching-gems/)**
 
----
-
-## 📚 收錄 9 大班級教學 Gem 清單
-
-| # | 技能名稱 | 建議 Gem 名稱 | 支援網頁版輸入方式 | 獨立提示詞檔 |
-| :-: | :--- | :--- | :--- | :--- |
-| 1 | 👩‍🏫 20年資歷國小高年級資深導師 | `國小高年級資深導師顧問` | 文字、課本／習作照片 | [prompts/01_國小高年級資深導師顧問.md](prompts/01_國小高年級資深導師顧問.md) |
-| 2 | ✍️ 會考六級分作文評析與診斷專家 | `會考六級分寫作診斷專家` | **手寫作文拍照、掃描 PDF**、文字 | [prompts/02_會考六級分寫作診斷專家.md](prompts/02_會考六級分寫作診斷專家.md) |
-| 3 | 🧠 社會課 4F 動態反思心得評分專家 | `社會課 4F 反思評分專家` | 單篇／整班文字、截圖、課本重點圖 | [prompts/03_社會課_4F_反思評分專家.md](prompts/03_社會課_4F_反思評分專家.md) |
-| 4 | 🎙️ 學生上台發表與口頭報告影音評審 | `學生上台發表影音評審` | **發表影片 (MP4/MOV)**、YouTube 連結 | [prompts/04_學生上台發表影音評審.md](prompts/04_學生上台發表影音評審.md) |
-| 5 | 🔢 「說數學」解題影片批改與算理診斷師 | `說數學解題影片批改專家` | **螢幕解題錄影 (MP4/MOV)**＋題目 | [prompts/05_說數學解題影片批改專家.md](prompts/05_說數學解題影片批改專家.md) |
-| 6 | 📋 班級輔導紀錄隨筆客觀化轉寫專家 | `輔導紀錄客觀轉寫助手` | 口語事件隨筆、親師通話筆記 | [prompts/06_輔導紀錄客觀轉寫助手.md](prompts/06_輔導紀錄客觀轉寫助手.md) |
-| 7 | 📝 國小國語／數學素養命題與小考設計師 | `國小國數素養命題設計師` | **課本／習作拍照**、Canvas 列印卷 | [prompts/07_國小國數素養命題設計師.md](prompts/07_國小國數素養命題設計師.md) |
-| 8 | 🧩 互動教學網頁與數位教具工坊（Canvas 版） | `班級互動教具工坊 (Canvas)` | **開啟 Gemini Canvas**＋一句話需求 | [prompts/08_班級互動教具工坊_Canvas.md](prompts/08_班級互動教具工坊_Canvas.md) |
-| 9 | 🗂️ 親師文書潤飾與教學計畫排版架構師 | `親師文書與教學計畫專家` | 零散筆記、活動草稿、班親會資料 | [prompts/09_親師文書與教學計畫專家.md](prompts/09_親師文書與教學計畫專家.md) |
+📦 **一次打包下載全部 9 個技能包**：  
+👉 **[downloads/all-9-classroom-skills.zip](downloads/all-9-classroom-skills.zip)**
 
 ---
 
-## 🧭 如何在網頁版 Gemini 使用？
+## 📚 收錄 9 大班級教學技能包清單
 
-1. 開啟 [gemini.google.com](https://gemini.google.com/)，點擊左側 **「探索 Gems」→「＋ 新增 Gem」**。
-2. 前往本分享網頁挑選想要的技能，按 **「一鍵複製」**，貼到 Gem 的 **「指令」** 欄位並命名儲存。
-3. 開始對話並上傳學生作品（作文照片、影片、課本圖片或文字）即可立即批改與備課！
-   *(💡 若帳號尚未開通 Gem 功能，也可直接開啟新對話將提示詞貼於第一則訊息使用。)*
+| # | 技能名稱 | 呼叫代號 (`@`) | 網頁版支援輸入 | 直接上傳包 (`.zip`) | 標準 `SKILL.md` |
+| :-: | :--- | :--- | :--- | :---: | :---: |
+| 1 | 👩‍🏫 20年資歷國小高年級資深導師 | `@senior-elementary-teacher` | 文字、課本／習作照片 | [下載 .zip](downloads/senior-elementary-teacher.zip) | [SKILL.md](skills/senior-elementary-teacher/SKILL.md) |
+| 2 | ✍️ 會考六級分作文評析與診斷專家 | `@essay-diagnostic-expert` | **手寫作文拍照、掃描 PDF**、文字 | [下載 .zip](downloads/essay-diagnostic-expert.zip) | [SKILL.md](skills/essay-diagnostic-expert/SKILL.md) |
+| 3 | 🧠 社會課 4F 動態反思心得評分專家 | `@social-4f-evaluator` | 單篇／整班文字、截圖、課本重點圖 | [下載 .zip](downloads/social-4f-evaluator.zip) | [SKILL.md](skills/social-4f-evaluator/SKILL.md) |
+| 4 | 🎙️ 學生上台發表與口頭報告影音評審 | `@presentation-video-evaluator` | **發表影片 (MP4/MOV)**、YouTube | [下載 .zip](downloads/presentation-video-evaluator.zip) | [SKILL.md](skills/presentation-video-evaluator/SKILL.md) |
+| 5 | 🔢 「說數學」解題影片批改與算理診斷師 | `@math-speaking-evaluator` | **螢幕解題錄影 (MP4/MOV)**＋題目 | [下載 .zip](downloads/math-speaking-evaluator.zip) | [SKILL.md](skills/math-speaking-evaluator/SKILL.md) |
+| 6 | 📋 班級輔導紀錄隨筆客觀化轉寫專家 | `@guidance-record-writer` | 口語事件隨筆、親師通話筆記 | [下載 .zip](downloads/guidance-record-writer.zip) | [SKILL.md](skills/guidance-record-writer/SKILL.md) |
+| 7 | 📝 國小國語／數學素養命題與小考設計師 | `@chinese-math-quiz-designer` | **課本／習作拍照**、Canvas 列印卷 | [下載 .zip](downloads/chinese-math-quiz-designer.zip) | [SKILL.md](skills/chinese-math-quiz-designer/SKILL.md) |
+| 8 | 🧩 互動教學網頁與數位教具工坊（Canvas） | `@eduweb-canvas-workshop` | **開啟 Gemini Canvas**＋一句話需求 | [下載 .zip](downloads/eduweb-canvas-workshop.zip) | [SKILL.md](skills/eduweb-canvas-workshop/SKILL.md) |
+| 9 | 🗂️ 親師文書潤飾與教學計畫排版架構師 | `@classroom-editor-architect` | 零散筆記、活動草稿、班親會資料 | [下載 .zip](downloads/classroom-editor-architect.zip) | [SKILL.md](skills/classroom-editor-architect/SKILL.md) |
+
+---
+
+## 🧭 如何在網頁版 Gemini 新增這些技能？
+
+1. 登入 **[gemini.google.com](https://gemini.google.com/)** → 點擊左側導覽列 **「自訂」**（若沒看到請先點「更多」）→ 切換至頂端 **「技能（Skills）」** → 點選 **「建立」**。
+2. **兩種方式任選**：
+   - **🚀 上傳匯入（最推薦）**：從上方表格或分享網頁下載單一技能的 **`.zip` 壓縮檔**，在 Gemini 選「上傳技能」直接匯入即可！
+   - **✍️ 手動建立**：於分享網頁點開「檢視／手動建立 → 手動建立（三欄位複製）」，將「名稱」、「說明（自動觸發條件）」、「指令」依序貼上儲存。
+3. **對話使用**：在任何一般對話中輸入 **`@`** 呼叫技能（可同時疊加多個技能！），或直接上傳作文照片、發表影片與文字，Gemini 會依技能說明自動套用。
 
 ---
 
@@ -37,4 +41,4 @@
 
 使用雲端 AI 批改學生作品或撰寫輔導紀錄時，建議以**「座號（如 05 號）」或代稱**取代學生真實姓名，兼顧教學效率與學生隱私保護。
 
-歡迎全台教師夥伴自由複製、改編並分享給學年與社群！
+歡迎全台教師夥伴自由下載匯入、改編並分享給學年與教師社群！

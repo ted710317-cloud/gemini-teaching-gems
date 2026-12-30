@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>班級教學 Gemini Gems 技能分享庫｜教師實戰提示詞寶典</title>
-  <meta name="description" content="精選 9 大國小與國中班級教學實戰技能，專為網頁版 Gemini (Gems) 設計：一鍵複製系統提示詞，涵蓋會考作文診斷、4F 社會反思、上台發表與說數學影音批改、輔導紀錄轉寫、國數命題與 Canvas 互動教具。" />
+  <title>班級教學 Gemini 技能（Skills）分享庫｜教師實戰可匯入技能包</title>
+  <meta name="description" content="精選 9 大國小與國中班級教學實戰技能，專為新版網頁版 Gemini「技能 (Skills)」標準 SKILL.md 格式打造：支援一鍵下載 .zip 直接上傳匯入、手動三欄位複製，涵蓋會考作文診斷、4F 社會反思、上台發表與說數學影音批改、輔導紀錄轉寫、國數命題與 Canvas 互動教具。" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800&family=Noto+Serif+TC:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -153,7 +153,7 @@
 
     /* Hero */
     .hero {
-      padding: 54px 0 42px;
+      padding: 50px 0 38px;
       position: relative;
       overflow: hidden;
     }
@@ -202,17 +202,17 @@
     }
     .hero h1 {
       font-family: "Noto Serif TC", serif;
-      font-size: clamp(1.9rem, 3.6vw, 2.85rem);
+      font-size: clamp(1.88rem, 3.5vw, 2.8rem);
       line-height: 1.28;
       font-weight: 800;
       letter-spacing: -0.01em;
       margin-bottom: 16px;
-      max-width: 820px;
+      max-width: 840px;
     }
     .hero-sub {
-      font-size: 1.06rem;
+      font-size: 1.05rem;
       color: var(--ink-muted);
-      max-width: 760px;
+      max-width: 780px;
       margin-bottom: 28px;
     }
     .hero-actions {
@@ -228,7 +228,7 @@
       gap: 8px;
       font-family: inherit;
       font-weight: 700;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       padding: 12px 20px;
       border-radius: 12px;
       border: 1px solid transparent;
@@ -270,7 +270,7 @@
       border-radius: 14px;
     }
     .stat-num {
-      font-size: 1.45rem;
+      font-size: 1.4rem;
       font-weight: 800;
       color: var(--primary);
       line-height: 1.2;
@@ -283,7 +283,7 @@
 
     /* Section Headers */
     .section {
-      padding: 30px 0 40px;
+      padding: 28px 0 38px;
     }
     .section-head {
       display: flex;
@@ -295,7 +295,7 @@
     }
     .section-title {
       font-family: "Noto Serif TC", serif;
-      font-size: 1.65rem;
+      font-size: 1.62rem;
       font-weight: 800;
       display: flex;
       align-items: center;
@@ -482,26 +482,28 @@
     [data-theme="dark"] .cat-badge { opacity: 0.92; }
 
     .skill-card h3 {
-      font-size: 1.15rem;
+      font-size: 1.14rem;
       font-weight: 800;
       line-height: 1.38;
       margin-bottom: 6px;
     }
-    .gem-name-tag {
+    .skill-id-tag {
       font-size: 0.8rem;
       color: var(--ink-subtle);
       margin-bottom: 12px;
       display: flex;
       align-items: center;
       gap: 6px;
+      flex-wrap: wrap;
     }
-    .gem-name-tag code {
+    .skill-id-tag code {
       background: var(--surface-soft);
       padding: 2px 7px;
       border-radius: 6px;
       color: var(--primary);
       font-weight: 700;
-      font-family: inherit;
+      font-family: Consolas, monospace;
+      font-size: 0.78rem;
     }
     .skill-desc {
       font-size: 0.92rem;
@@ -525,7 +527,7 @@
     }
     .highlights {
       list-style: none;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
       flex: 1;
       display: flex;
       flex-direction: column;
@@ -547,11 +549,16 @@
       font-weight: 800;
     }
     .card-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
       padding-top: 14px;
       border-top: 1px solid var(--border);
+    }
+    .card-actions-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
     }
     .card-btn {
       padding: 10px 12px;
@@ -566,7 +573,21 @@
       justify-content: center;
       gap: 6px;
       transition: all 0.16s ease;
+      text-decoration: none;
     }
+    .card-btn:hover { text-decoration: none; }
+    .card-btn-zip {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      width: 100%;
+    }
+    [data-theme="dark"] .card-btn-zip { color: #0b1220; }
+    .card-btn-zip:hover {
+      background: var(--primary-hover);
+      color: #ffffff;
+    }
+    [data-theme="dark"] .card-btn-zip:hover { color: #0b1220; }
     .card-btn-view {
       background: var(--surface-soft);
       color: var(--ink);
@@ -574,15 +595,6 @@
     .card-btn-view:hover {
       border-color: var(--primary);
       color: var(--primary);
-    }
-    .card-btn-copy {
-      background: var(--primary);
-      color: #ffffff;
-      border-color: var(--primary);
-    }
-    [data-theme="dark"] .card-btn-copy { color: #0b1220; }
-    .card-btn-copy:hover {
-      background: var(--primary-hover);
     }
 
     /* Empty state */
@@ -677,7 +689,7 @@
       border: 1px solid var(--border);
       border-radius: 22px;
       width: 100%;
-      max-width: 860px;
+      max-width: 880px;
       max-height: 90vh;
       display: flex;
       flex-direction: column;
@@ -715,12 +727,12 @@
       flex-shrink: 0;
     }
     .modal-title {
-      font-size: 1.25rem;
+      font-size: 1.24rem;
       font-weight: 800;
       line-height: 1.3;
     }
     .modal-sub {
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       color: var(--ink-muted);
       margin-top: 4px;
     }
@@ -737,8 +749,36 @@
     }
     .modal-close:hover { border-color: var(--primary); color: var(--primary); }
 
+    /* Modal Tabs */
+    .modal-tabs {
+      display: flex;
+      gap: 8px;
+      padding: 12px 26px 0;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .tab-btn {
+      padding: 10px 16px;
+      border: none;
+      border-bottom: 3px solid transparent;
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: color 0.16s, border-color 0.16s;
+    }
+    .tab-btn:hover { color: var(--ink); }
+    .tab-btn.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: flex; flex-direction: column; gap: 18px; }
+
     .modal-body {
-      padding: 24px 26px;
+      padding: 22px 26px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
@@ -753,7 +793,7 @@
       flex-wrap: wrap;
     }
     .modal-block-head h4 {
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       font-weight: 800;
       display: flex;
       align-items: center;
@@ -768,22 +808,32 @@
       background: var(--code-bg);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 18px 20px;
+      padding: 16px 18px;
       font-family: "Noto Sans TC", Consolas, monospace;
-      font-size: 0.9rem;
-      line-height: 1.72;
+      font-size: 0.88rem;
+      line-height: 1.7;
       white-space: pre-wrap;
       word-break: break-word;
-      max-height: 340px;
+      max-height: 300px;
       overflow-y: auto;
       color: var(--ink);
+    }
+    .field-box {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 15px;
+      font-size: 0.9rem;
+      color: var(--ink);
+      white-space: pre-wrap;
+      word-break: break-word;
     }
     .sample-box {
       background: var(--primary-soft);
       border: 1px solid rgba(15, 118, 110, 0.25);
       border-radius: 12px;
       padding: 14px 16px;
-      font-size: 0.92rem;
+      font-size: 0.91rem;
       color: var(--ink);
       white-space: pre-wrap;
     }
@@ -794,14 +844,14 @@
       gap: 8px;
     }
     .tips-list li {
-      font-size: 0.9rem;
+      font-size: 0.89rem;
       color: var(--ink-muted);
       background: var(--surface-soft);
       padding: 10px 14px;
       border-radius: 10px;
     }
     .modal-footer {
-      padding: 16px 26px;
+      padding: 15px 26px;
       border-top: 1px solid var(--border);
       background: var(--surface-soft);
       display: flex;
@@ -872,7 +922,7 @@
       .steps-grid, .skills-grid, .info-grid { grid-template-columns: 1fr; }
       .topbar-inner { padding: 12px 16px; }
       .nav-link { display: none; }
-      .modal-header, .modal-body, .modal-footer { padding: 16px 18px; }
+      .modal-header, .modal-body, .modal-footer, .modal-tabs { padding-left: 16px; padding-right: 16px; }
     }
   </style>
 </head>
@@ -883,12 +933,12 @@
     <div class="topbar-inner">
       <a href="#" class="brand">
         <span class="brand-icon">🎓</span>
-        <span>班級教學 Gemini Gems 技能分享庫</span>
+        <span>班級教學 Gemini 技能（Skills）分享庫</span>
       </a>
       <nav class="nav-actions">
-        <a href="#guide" class="nav-link">3 步驟建立教學</a>
-        <a href="#skills" class="nav-link">9 大教學技能</a>
-        <a href="#ethics" class="nav-link">隱私與倫理提醒</a>
+        <a href="#guide" class="nav-link">3 步驟新增技能</a>
+        <a href="#skills" class="nav-link">9 大教學技能包</a>
+        <a href="#ethics" class="nav-link">使用技巧與隱私</a>
         <button id="themeToggle" class="theme-btn" type="button" aria-label="切換深淺色主題">
           <span id="themeIcon">🌙</span><span id="themeText">深色模式</span>
         </button>
@@ -900,32 +950,32 @@
     <!-- Hero -->
     <section class="hero">
       <div class="hero-card">
-        <div class="hero-pill">✨ 專為網頁版 Gemini (Gems) 設計・開箱即用免寫程式</div>
-        <h1>把資深導師的教學實戰經驗，<br />一鍵變成你的網頁版 Gemini 教學助教</h1>
+        <div class="hero-pill">✨ 對應新版網頁版 Gemini「技能 (Skills)」・標準 SKILL.md 可直接上傳匯入</div>
+        <h1>把資深導師的班級實戰經驗，<br />打包成可直接上傳網頁版 Gemini 的教學技能！</h1>
         <p class="hero-sub">
-          精選 <strong>9 大班級教學核心技能</strong>——從會考六級分作文批改、社會課 4F 反思評分、學生上台發表與「說數學」影音診斷，到輔導紀錄客觀轉寫、國數素養命題與 Canvas 互動教具。不需安裝任何外掛，只要打開瀏覽器、複製提示詞貼入 <strong>Gemini Gems</strong>，立刻減輕備課與批改負擔！
+          Google 已將網頁版 Gemini 的舊版 Gems 全面升級為更強大的<strong>「技能（Skills）」</strong>！本頁精選 <strong>9 大班級教學核心技能</strong>——涵蓋會考作文診斷、4F 社會反思、上台發表與說數學影音批改、輔導紀錄轉寫、國數命題與 Canvas 互動教具。每項技能皆已封裝為標準 <strong><code>SKILL.md</code> 與可直接上傳的 <code>.zip</code> 技能包</strong>（也支援手動三欄位複製），讓全台老師 1 分鐘就能裝進自己的 Gemini！
         </p>
         <div class="hero-actions">
           <a href="#skills" class="btn btn-primary">🚀 瀏覽 9 大班級教學技能</a>
-          <a href="#guide" class="btn btn-secondary">📖 怎麼上傳到網頁版 Gemini？</a>
-          <button id="exportAllBtn" class="btn btn-outline" type="button">📥 下載完整 9 份提示詞手冊 (.md)</button>
+          <a href="downloads/all-9-classroom-skills.zip" download class="btn btn-secondary">📦 一次打包下載全部 9 個技能 (.zip)</a>
+          <a href="#guide" class="btn btn-outline">📖 怎麼新增到我的 Gemini 技能？</a>
         </div>
         <div class="hero-stats">
           <div class="stat-item">
-            <div class="stat-num" id="statCount">9 大技能</div>
-            <div class="stat-label">完整去敏・班級現場實測</div>
+            <div class="stat-num" id="statCount">9 大技能包</div>
+            <div class="stat-label">標準 SKILL.md・零安全風險腳本</div>
           </div>
           <div class="stat-item">
-            <div class="stat-num">0 程式門檻</div>
-            <div class="stat-label">純網頁版 Gemini 直接運行</div>
+            <div class="stat-num">一鍵上傳 .zip</div>
+            <div class="stat-label">免打字，也可手動三欄位複製</div>
           </div>
           <div class="stat-item">
-            <div class="stat-num">圖／影／PDF</div>
-            <div class="stat-label">支援手寫拍照、影片與 Canvas</div>
+            <div class="stat-num">@ 呼叫／自動觸發</div>
+            <div class="stat-label">同一對話可同時疊加多個技能</div>
           </div>
           <div class="stat-item">
             <div class="stat-num">100% 開源</div>
-            <div class="stat-label">歡迎全台教師自由取用改編</div>
+            <div class="stat-label">歡迎老師自由匯入、微調與分享</div>
           </div>
         </div>
       </div>
@@ -935,8 +985,8 @@
     <section id="guide" class="section">
       <div class="section-head">
         <div>
-          <h2 class="section-title">🧭 3 步驟把技能「上傳」到網頁版 Gemini (Gems)</h2>
-          <p class="section-desc">第一次使用 Gemini Gems 也完全沒問題，照著以下三步驟 1 分鐘完成專屬教學助教！</p>
+          <h2 class="section-title">🧭 3 步驟新增到網頁版 Gemini「技能（Skills）」</h2>
+          <p class="section-desc">不用寫程式、不用裝外掛，照著以下步驟 1 分鐘就能讓自己的網頁版 Gemini 學會這些教學專業！</p>
         </div>
         <a href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
           🌐 開啟網頁版 Gemini ↗
@@ -946,25 +996,26 @@
       <div class="steps-grid">
         <div class="step-card">
           <div class="step-num">1</div>
-          <h3>開啟 Gem 管理員並「新增 Gem」</h3>
-          <p>打開網頁版 <a href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer">gemini.google.com</a>，點選左側選單的<strong>「探索 Gems」</strong>，再點右上角<strong>「＋ 新增 Gem」</strong>。</p>
+          <h3>進入網頁版 Gemini「技能」管理頁</h3>
+          <p>開啟 <a href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer">gemini.google.com</a>，點選左側導覽列的<strong>「自訂」</strong>（若未顯示請先點「更多」展開），切換到頂端的<strong>「技能（Skills）」</strong>分頁，再點選<strong>「建立」</strong>。</p>
         </div>
         <div class="step-card">
           <div class="step-num">2</div>
-          <h3>一鍵複製提示詞，貼進「指令」欄位</h3>
-          <p>在下方挑一個想用的教學技能，點擊<strong>「📋 一鍵複製」</strong>，貼進 Gem 的<strong>「指令（Instructions）」</strong>欄位、填入建議名稱，按「儲存」就完成了！</p>
+          <h3>上傳 <code>.zip</code> 技能包（或手動三欄位貼上）</h3>
+          <p><strong>最快方法（推薦）</strong>：在下方點<strong>「📦 下載技能包 (.zip)」</strong>，於 Gemini 選擇<strong>「上傳技能」</strong>直接匯入該 <code>.zip</code>（內含標準 <code>SKILL.md</code>）。<br /><strong>手動建立</strong>：點「檢視內容 → 手動建立」依序複製名稱、說明與指令貼上即可！</p>
         </div>
         <div class="step-card">
           <div class="step-num">3</div>
-          <h3>上傳學生作品或貼文字，立即開工</h3>
-          <p>以後只要點開你存好的 Gem，直接拖曳<strong>手寫作文照片、PDF、發表影片、課本照片或貼文字</strong>，它就會自動依專業教學規準完成批改與產出！</p>
+          <h3>對話框輸入 <code>@</code> 呼叫或讓 Gemini 自動套用</h3>
+          <p>技能建立完成後，在任何一般對話中輸入 <strong><code>@</code></strong>（或 <code>/</code>）就能挑選並套用技能（還能一次疊加多個！）；平常直接上傳學生作文照片、影片或貼文字，Gemini 也會依技能說明自動套用！</p>
         </div>
       </div>
 
       <div class="free-tip">
         <span>💡</span>
         <div>
-          <strong>小提醒（免費版也能用！）：</strong>若您的 Google 帳號介面尚未看到「新增 Gem」按鈕，或者想先快速試用，只需在網頁版 Gemini 開啟一個<strong>新對話</strong>，把複製好的提示詞直接貼在第一則訊息送出（並附上您的題目或作品），效果同樣非常出色！
+          <strong>為什麼下載的 <code>.zip</code> 可以安心直接上傳？</strong><br />
+          新版網頁版 Gemini 匯入技能時會自動進行格式與安全掃描。本網站提供的每一個 <code>.zip</code> 壓縮檔都嚴格遵守公開 <code>SKILL.md</code> 規範（根目錄直放 <code>SKILL.md</code>、含標準 <code>name</code> 與 <code>description</code> 觸發設定、<strong>不含任何 <code>.py</code> / <code>.js</code> 可執行腳本</strong>），確保老師上傳 100% 順暢通過！
         </div>
       </div>
     </section>
@@ -973,8 +1024,8 @@
     <section id="skills" class="section">
       <div class="section-head">
         <div>
-          <h2 class="section-title">📚 班級教學 9 大實戰技能庫</h2>
-          <p class="section-desc">點擊卡片上的「檢視提示詞」可閱讀完整指令、實戰對話範例與教室操作小撇步，或直接按「一鍵複製」。</p>
+          <h2 class="section-title">📚 班級教學 9 大可匯入技能庫</h2>
+          <p class="section-desc">每張卡片都可以直接下載 <code>.zip</code> 技能包上傳網頁版 Gemini，或點「檢視／手動複製」取得 <code>SKILL.md</code> 與三欄位文字。</p>
         </div>
       </div>
 
@@ -995,7 +1046,7 @@
       <div class="skills-grid" id="skillsGrid"></div>
     </section>
 
-    <!-- Ethics & FAQ -->
+    <!-- Ethics & Tips -->
     <section id="ethics" class="section">
       <div class="info-grid">
         <div class="callout-box warn">
@@ -1003,15 +1054,15 @@
           <ul>
             <li><strong>去識別化優先</strong>：在網頁版 Gemini 上傳學生作文、4F 心得或撰寫輔導紀錄時，建議統一使用<strong>「座號（如 05 號）」或代稱（甲生）</strong>取代學生真實姓名與聯絡方式。</li>
             <li><strong>人機共審，教師把關</strong>：AI 是強大的初審與減壓助教，所有分數、評語與輔導紀錄在發還學生或入庫系統前，仍請老師親眼審閱、注入對孩子的真實理解。</li>
-            <li><strong>校準班級程度</strong>：每份提示詞都保留高度彈性，老師建立 Gem 後可自由微調字數門檻、年級或評分權重，調出最貼合自己班級的風格！</li>
+            <li><strong>自由微調成自己的版本</strong>：匯入技能後，老師隨時可以在 Gemini 裡編輯指令，微調年級、字數門檻或班級專屬語氣！</li>
           </ul>
         </div>
         <div class="callout-box">
-          <h3>✨ 網頁版 Gemini 必學兩個神級搭配功能</h3>
+          <h3>✨ 新版「技能 (Skills)」三大超好用進階玩法</h3>
           <ul>
-            <li><strong>「匯出至 Google 文件」</strong>：使用「會考作文診斷」或「親師通知單」產出長文後，點回應下方 <code>⋮ → 匯出至 Google 文件</code>，一秒自動排版成文件，免手動重整格式就能列印！</li>
-            <li><strong>開啟「Canvas」模式</strong>：使用「互動教具工坊」或「國語直書隨堂小考」時，記得點選輸入框下方的 <strong>Canvas</strong>，即可在右側直接試玩教具或預覽列印版面。</li>
-            <li><strong>善用 Gem「知識檔案」</strong>：建立 Gem 時，您也可以把自己班級的「該學期課本重點 PDF」上傳到 Gem 的「知識（Knowledge）」區，出題和批改 4F 會更準確！</li>
+            <li><strong>技能疊加組合</strong>：同一場對話可以同時 <code>@</code> 呼叫兩個技能！例如同時呼叫 <code>@senior-elementary-teacher</code> ＋ <code>@classroom-editor-architect</code>，瞬間產出既有導師溫度又排版精美的班親會通知單。</li>
+            <li><strong>掛載課本／講義參考檔</strong>：在 Gemini 編輯技能時，可點擊「新增」連結 Google 雲端硬碟裡的該學期課本重點 PDF，以後批改 4F 或命題完全精準對齊版本！</li>
+            <li><strong>搭配 Canvas 與匯出 Google 文件</strong>：做互動教具或直書小考時開啟 <strong>Canvas</strong> 立即預覽；批改完作文點「匯出至 Google 文件」一秒列印發給學生。</li>
           </ul>
         </div>
       </div>
@@ -1019,8 +1070,8 @@
       <details class="faq-box">
         <summary>🔍 為什麼沒有收錄「原卷自動畫紅圈 PDF」、「自動登錄校務系統」等自動化技能？</summary>
         <div class="faq-body">
-          <p>本網站聚焦於<strong>「只要有瀏覽器、打開網頁版 Gemini 就能立刻上手」</strong>的純教學技能，讓任何零程式基礎的老師都能在 1 分鐘內複製使用。</p>
-          <p style="margin-top: 8px;">部分高度客製化的本機自動化工具（如：透過 Python 精準座標在掃描卷上畫紅圈寫眉批、透過 Word COM 排版 A3 直書雙欄考卷、連線本機 Chrome 自動同步縣市輔導系統或批次抓 Padlet 影片）因需要本機執行環境與腳本協作，無法單純以網頁版提示詞完成；但我們已將這些技能最精華的<strong>「命題防洩題邏輯、說數學口誤降等規準、輔導紀錄倫理轉寫原則」</strong>全數提煉收錄進本頁的 9 大 Gem 提示詞中！</p>
+          <p>新版網頁版 Gemini 為了安全考量，不支援直接執行本機 Python／Node.js 腳本或控制本機 Word／Chrome 瀏覽器。本分享庫專注於<strong>「上傳即用、100% 通過網頁版 Gemini 審核」</strong>的純教學技能。</p>
+          <p style="margin-top: 8px;">原本需要本機程式跑的進階自動化技能（如原卷紅筆定位、自動爬題庫、自動寫入校務系統），我們已將其最核心的<strong>教學專業規準（防洩題檢查、說數學口誤降等、輔導紀錄客觀倫理原則）</strong>全數轉化並封裝進這 9 個標準 <code>SKILL.md</code> 網頁技能包中，讓所有老師免裝環境就能立刻享受同等級的教學品質！</p>
         </div>
       </details>
     </section>
@@ -1034,27 +1085,62 @@
           <div class="modal-icon" id="modalIcon">🎓</div>
           <div>
             <div class="modal-title" id="modalTitle">技能標題</div>
-            <div class="modal-sub" id="modalSub">建議 Gem 名稱</div>
+            <div class="modal-sub" id="modalSub">技能代碼</div>
           </div>
         </div>
         <button class="modal-close" id="modalClose" type="button" aria-label="關閉視窗">✕</button>
       </div>
 
+      <div class="modal-tabs" role="tablist">
+        <button class="tab-btn active" type="button" data-tab="upload" role="tab">🚀 上傳匯入（SKILL.md / .zip）</button>
+        <button class="tab-btn" type="button" data-tab="manual" role="tab">✍️ 手動建立（三欄位複製）</button>
+      </div>
+
       <div class="modal-body">
-        <div>
-          <div class="modal-block-head">
-            <h4>📜 完整 Gem 系統提示詞（直接貼入「指令」欄位）</h4>
-            <div style="display:flex;align-items:center;gap:8px;">
-              <span class="char-count" id="modalCharCount"></span>
-              <button class="mini-btn" id="modalCopyBtnTop" type="button">📋 複製</button>
+        <!-- Tab 1: Upload SKILL.md -->
+        <div class="tab-panel active" id="tab-upload">
+          <div>
+            <div class="modal-block-head">
+              <h4>📄 完整標準 <code>SKILL.md</code>（含 YAML 觸發設定）</h4>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <span class="char-count" id="modalCharCount"></span>
+                <button class="mini-btn" id="modalDownloadMdBtn" type="button">⬇️ 下載 SKILL.md</button>
+                <button class="mini-btn" id="modalCopySkillMdBtn" type="button">📋 複製完整 SKILL.md</button>
+              </div>
             </div>
+            <pre class="prompt-pre" id="modalFullSkillMd"></pre>
           </div>
-          <pre class="prompt-pre" id="modalPrompt"></pre>
         </div>
 
+        <!-- Tab 2: Manual 3-field -->
+        <div class="tab-panel" id="tab-manual">
+          <div>
+            <div class="modal-block-head">
+              <h4>① 技能名稱（貼入 Gemini「名稱」欄位）</h4>
+              <button class="mini-btn" id="copyFieldName" type="button">📋 複製名稱</button>
+            </div>
+            <div class="field-box" id="fieldName"></div>
+          </div>
+          <div>
+            <div class="modal-block-head">
+              <h4>② 說明／自動觸發條件（貼入 Gemini「說明」欄位）</h4>
+              <button class="mini-btn" id="copyFieldDesc" type="button">📋 複製說明</button>
+            </div>
+            <div class="field-box" id="fieldDesc"></div>
+          </div>
+          <div>
+            <div class="modal-block-head">
+              <h4>③ 核心指令（貼入 Gemini「指令」欄位）</h4>
+              <button class="mini-btn" id="copyFieldInst" type="button">📋 複製指令</button>
+            </div>
+            <pre class="prompt-pre" id="fieldInst"></pre>
+          </div>
+        </div>
+
+        <!-- Common: Sample & Tips -->
         <div>
           <div class="modal-block-head">
-            <h4>💬 老師開工第一句示範（建立好 Gem 後試試看！）</h4>
+            <h4>💬 在網頁版 Gemini 對話中這樣呼叫（<code>@</code> 示範）</h4>
             <button class="mini-btn" id="modalCopySampleBtn" type="button">📋 複製示範指令</button>
           </div>
           <div class="sample-box" id="modalSample"></div>
@@ -1069,8 +1155,8 @@
       </div>
 
       <div class="modal-footer">
-        <button class="btn btn-secondary" id="modalDownloadBtn" type="button">⬇️ 下載此提示詞 (.txt)</button>
-        <button class="btn btn-primary" id="modalCopyBtnBottom" type="button">📋 一鍵複製完整系統提示詞</button>
+        <button class="btn btn-secondary" id="modalCopyInstBottom" type="button">📋 複製完整 SKILL.md</button>
+        <a class="btn btn-primary" id="modalDownloadZipBtn" href="#" download>📦 下載可直接上傳之技能包 (.zip)</a>
       </div>
     </div>
   </div>
@@ -1080,10 +1166,10 @@
 
   <footer>
     <div class="container">
-      <p><strong>班級教學 Gemini Gems 技能分享庫</strong>｜台灣國中小教學現場實戰整理・完全開源免費分享</p>
+      <p><strong>班級教學 Gemini 技能（Skills）分享庫</strong>｜符合公開 <code>SKILL.md</code> 標準・台灣國中小現場實戰開源分享</p>
       <p>
-        所有提示詞皆可自由複製、修改並分享給學年夥伴與教師社群。
-        · <a href="https://github.com/ted710317-cloud/gemini-teaching-gems" target="_blank" rel="noopener noreferrer">GitHub 原始碼與 Markdown 提示詞庫 ↗</a>
+        所有技能包皆可免費下載匯入網頁版 Gemini、自由修改並分享給學年夥伴與教師社群。
+        · <a href="https://github.com/ted710317-cloud/gemini-teaching-gems" target="_blank" rel="noopener noreferrer">GitHub 技能原始碼與 <code>skills/</code> 目錄 ↗</a>
       </p>
     </div>
   </footer>
@@ -1103,24 +1189,36 @@
       const modalTitle = document.getElementById("modalTitle");
       const modalSub = document.getElementById("modalSub");
       const modalCharCount = document.getElementById("modalCharCount");
-      const modalPrompt = document.getElementById("modalPrompt");
+      const modalFullSkillMd = document.getElementById("modalFullSkillMd");
+      const fieldName = document.getElementById("fieldName");
+      const fieldDesc = document.getElementById("fieldDesc");
+      const fieldInst = document.getElementById("fieldInst");
       const modalSample = document.getElementById("modalSample");
       const modalTips = document.getElementById("modalTips");
-      const modalCopyBtnTop = document.getElementById("modalCopyBtnTop");
-      const modalCopyBtnBottom = document.getElementById("modalCopyBtnBottom");
+
+      const modalDownloadZipBtn = document.getElementById("modalDownloadZipBtn");
+      const modalDownloadMdBtn = document.getElementById("modalDownloadMdBtn");
+      const modalCopySkillMdBtn = document.getElementById("modalCopySkillMdBtn");
+      const modalCopyInstBottom = document.getElementById("modalCopyInstBottom");
       const modalCopySampleBtn = document.getElementById("modalCopySampleBtn");
-      const modalDownloadBtn = document.getElementById("modalDownloadBtn");
-      const exportAllBtn = document.getElementById("exportAllBtn");
+      const copyFieldName = document.getElementById("copyFieldName");
+      const copyFieldDesc = document.getElementById("copyFieldDesc");
+      const copyFieldInst = document.getElementById("copyFieldInst");
+      const tabButtons = document.querySelectorAll(".tab-btn");
 
       let activeCategory = "all";
       let currentSkill = null;
       let toastTimer = null;
 
+      function buildSkillMd(s) {
+        return `---\nname: ${s.skillSlug}\ndescription: ${s.description}\n---\n\n${s.prompt}\n`;
+      }
+
       function showToast(msg) {
         toast.textContent = msg;
         toast.classList.add("show");
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
+        toastTimer = setTimeout(() => toast.classList.remove("show"), 2800);
       }
 
       async function copyText(text, successMsg) {
@@ -1143,7 +1241,7 @@
         }
       }
 
-      function downloadFile(filename, content, mime = "text/plain;charset=utf-8") {
+      function downloadFile(filename, content, mime = "text/markdown;charset=utf-8") {
         const blob = new Blob([content], { type: mime });
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
@@ -1163,6 +1261,12 @@
           .replace(/"/g, "&quot;");
       }
 
+      function switchTab(tabName) {
+        tabButtons.forEach((b) => b.classList.toggle("active", b.dataset.tab === tabName));
+        document.getElementById("tab-upload").classList.toggle("active", tabName === "upload");
+        document.getElementById("tab-manual").classList.toggle("active", tabName === "manual");
+      }
+
       function renderCards() {
         const q = searchInput.value.trim().toLowerCase();
         const filtered = skills.filter((s) => {
@@ -1171,7 +1275,9 @@
           if (!q) return true;
           const haystack = [
             s.title,
-            s.gemName,
+            s.displayName,
+            s.skillSlug,
+            s.description,
             s.categoryLabel,
             s.shortDesc,
             s.highlights.join(" "),
@@ -1197,7 +1303,7 @@
               <span class="cat-badge badge-${escapeHtml(s.badgeColor)}">${escapeHtml(s.categoryLabel)}</span>
             </div>
             <h3>${escapeHtml(s.title)}</h3>
-            <div class="gem-name-tag">Gem 建議名稱：<code>${escapeHtml(s.gemName)}</code></div>
+            <div class="skill-id-tag">呼叫代號：<code>@${escapeHtml(s.skillSlug)}</code></div>
             <p class="skill-desc">${escapeHtml(s.shortDesc)}</p>
             <div class="input-tags">
               ${s.inputTypes.map((t) => `<span class="input-tag">${escapeHtml(t)}</span>`).join("")}
@@ -1206,28 +1312,44 @@
               ${s.highlights.map((h) => `<li>${escapeHtml(h)}</li>`).join("")}
             </ul>
             <div class="card-actions">
-              <button class="card-btn card-btn-view" type="button" data-action="view" data-id="${escapeHtml(s.id)}">
-                👁️ 檢視提示詞
-              </button>
-              <button class="card-btn card-btn-copy" type="button" data-action="copy" data-id="${escapeHtml(s.id)}">
-                📋 一鍵複製
-              </button>
+              <a class="card-btn card-btn-zip" href="downloads/${escapeHtml(s.skillSlug)}.zip" download="${escapeHtml(s.skillSlug)}.zip" data-action="zip" data-id="${escapeHtml(s.id)}">
+                📦 下載技能包 (.zip) 直接上傳
+              </a>
+              <div class="card-actions-row">
+                <button class="card-btn card-btn-view" type="button" data-action="view" data-id="${escapeHtml(s.id)}">
+                  👁️ 檢視／手動建立
+                </button>
+                <button class="card-btn card-btn-view" type="button" data-action="copy-md" data-id="${escapeHtml(s.id)}">
+                  📋 複製 SKILL.md
+                </button>
+              </div>
             </div>
           </article>
         `).join("");
       }
 
-      function openModal(skillId) {
+      function openModal(skillId, initialTab = "upload") {
         const s = skills.find((item) => item.id === skillId);
         if (!s) return;
         currentSkill = s;
+        const fullMd = buildSkillMd(s);
+
         modalIcon.textContent = s.icon;
         modalTitle.textContent = s.title;
-        modalSub.textContent = `建議 Gem 名稱：${s.gemName} ｜ 支援輸入：${s.inputTypes.join("、")}`;
-        modalCharCount.textContent = `共 ${s.prompt.length} 字`;
-        modalPrompt.textContent = s.prompt;
+        modalSub.textContent = `技能代號：@${s.skillSlug} ｜ 支援輸入：${s.inputTypes.join("、")}`;
+        modalCharCount.textContent = `共 ${fullMd.length} 字（標準 SKILL.md）`;
+        modalFullSkillMd.textContent = fullMd;
+
+        fieldName.textContent = s.displayName;
+        fieldDesc.textContent = s.description;
+        fieldInst.textContent = s.prompt;
+
         modalSample.textContent = s.sampleInput;
         modalTips.innerHTML = s.proTips.map((tip) => `<li>💡 ${escapeHtml(tip)}</li>`).join("");
+        modalDownloadZipBtn.href = `downloads/${s.skillSlug}.zip`;
+        modalDownloadZipBtn.setAttribute("download", `${s.skillSlug}.zip`);
+
+        switchTab(initialTab);
         modalBackdrop.classList.add("open");
         document.body.style.overflow = "hidden";
       }
@@ -1251,16 +1373,23 @@
       searchInput.addEventListener("input", renderCards);
 
       grid.addEventListener("click", (e) => {
-        const btn = e.target.closest("button[data-action]");
-        if (!btn) return;
-        const id = btn.dataset.id;
+        const target = e.target.closest("[data-action]");
+        if (!target) return;
+        const id = target.dataset.id;
         const skill = skills.find((s) => s.id === id);
         if (!skill) return;
-        if (btn.dataset.action === "view") {
-          openModal(id);
-        } else if (btn.dataset.action === "copy") {
-          copyText(skill.prompt, `✅ 已複製「${skill.gemName}」系統提示詞！快貼進網頁版 Gemini 吧`);
+        const action = target.dataset.action;
+        if (action === "view") {
+          openModal(id, "upload");
+        } else if (action === "copy-md") {
+          copyText(buildSkillMd(skill), `✅ 已複製「${skill.displayName}」標準 SKILL.md！`);
+        } else if (action === "zip") {
+          showToast(`📦 正在下載「${skill.skillSlug}.zip」，可至 Gemini 技能頁直接上傳！`);
         }
+      });
+
+      tabButtons.forEach((btn) => {
+        btn.addEventListener("click", () => switchTab(btn.dataset.tab));
       });
 
       modalClose.addEventListener("click", closeModal);
@@ -1271,46 +1400,41 @@
         if (e.key === "Escape" && modalBackdrop.classList.contains("open")) closeModal();
       });
 
-      const handleModalCopy = () => {
+      const handleCopyFullMd = () => {
         if (!currentSkill) return;
-        copyText(currentSkill.prompt, `✅ 已複製「${currentSkill.gemName}」完整系統提示詞！`);
+        copyText(buildSkillMd(currentSkill), `✅ 已複製「${currentSkill.displayName}」完整 SKILL.md！`);
       };
-      modalCopyBtnTop.addEventListener("click", handleModalCopy);
-      modalCopyBtnBottom.addEventListener("click", handleModalCopy);
+      modalCopySkillMdBtn.addEventListener("click", handleCopyFullMd);
+      modalCopyInstBottom.addEventListener("click", handleCopyFullMd);
 
+      modalDownloadMdBtn.addEventListener("click", () => {
+        if (!currentSkill) return;
+        downloadFile("SKILL.md", buildSkillMd(currentSkill));
+        showToast("⬇️ 已下載標準 SKILL.md 檔！");
+      });
+
+      copyFieldName.addEventListener("click", () => {
+        if (!currentSkill) return;
+        copyText(currentSkill.displayName, "✅ 已複製「技能名稱」！");
+      });
+      copyFieldDesc.addEventListener("click", () => {
+        if (!currentSkill) return;
+        copyText(currentSkill.description, "✅ 已複製「技能說明（自動觸發條件）」！");
+      });
+      copyFieldInst.addEventListener("click", () => {
+        if (!currentSkill) return;
+        copyText(currentSkill.prompt, "✅ 已複製「核心指令」！");
+      });
       modalCopySampleBtn.addEventListener("click", () => {
         if (!currentSkill) return;
-        copyText(currentSkill.sampleInput, "✅ 已複製老師開工示範指令！");
-      });
-
-      modalDownloadBtn.addEventListener("click", () => {
-        if (!currentSkill) return;
-        const content = `Gem 建議名稱：${currentSkill.gemName}\n適用情境：${currentSkill.title}\n支援輸入：${currentSkill.inputTypes.join(" / ")}\n\n================ 系統提示詞 (貼入 Gemini Gem 指令欄) ================\n\n${currentSkill.prompt}\n\n================ 老師開工第一句示範 ================\n\n${currentSkill.sampleInput}\n`;
-        downloadFile(`${currentSkill.gemName}_Gem提示詞.txt`, content);
-        showToast(`⬇️ 已下載「${currentSkill.gemName}_Gem提示詞.txt」`);
-      });
-
-      exportAllBtn.addEventListener("click", () => {
-        let md = `# 班級教學 Gemini Gems 技能分享手冊（共 ${skills.length} 大實戰提示詞）\n\n`;
-        md += `> 本手冊整理專為**網頁版 Gemini (gemini.google.com)** 設計的班級教學 Gem 系統提示詞，老師無需寫程式即可直接複製建立專屬教學助教。\n\n---\n\n`;
-        skills.forEach((s, idx) => {
-          md += `## ${idx + 1}. ${s.icon} ${s.title}\n\n`;
-          md += `- **Gem 建議名稱**：\`${s.gemName}\`\n`;
-          md += `- **教學分類**：${s.categoryLabel}\n`;
-          md += `- **支援輸入**：${s.inputTypes.join("、")}\n`;
-          md += `- **核心簡介**：${s.shortDesc}\n\n`;
-          md += `### 系統提示詞（直接貼入 Gemini Gem 指令欄）\n\n\`\`\`markdown\n${s.prompt}\n\`\`\`\n\n`;
-          md += `### 老師開工示範指令\n\n> ${s.sampleInput.replace(/\n/g, "\n> ")}\n\n---\n\n`;
-        });
-        downloadFile("班級教學_Gemini_Gems_完整提示詞手冊.md", md, "text/markdown;charset=utf-8");
-        showToast("📥 已下載完整 9 份班級教學提示詞手冊 (.md)！");
+        copyText(currentSkill.sampleInput, "✅ 已複製對話呼叫示範！");
       });
 
       // Theme Toggle
       const themeToggle = document.getElementById("themeToggle");
       const themeIcon = document.getElementById("themeIcon");
       const themeText = document.getElementById("themeText");
-      const savedTheme = localStorage.getItem("gems-theme") || "light";
+      const savedTheme = localStorage.getItem("skills-theme") || "light";
       function applyTheme(t) {
         document.documentElement.setAttribute("data-theme", t);
         if (t === "dark") {
@@ -1320,7 +1444,7 @@
           themeIcon.textContent = "🌙";
           themeText.textContent = "深色模式";
         }
-        localStorage.setItem("gems-theme", t);
+        localStorage.setItem("skills-theme", t);
       }
       applyTheme(savedTheme);
       themeToggle.addEventListener("click", () => {
@@ -1329,7 +1453,7 @@
       });
 
       // Init
-      document.getElementById("statCount").textContent = `${skills.length} 大技能`;
+      document.getElementById("statCount").textContent = `${skills.length} 大技能包`;
       renderCards();
     })();
   </script>
