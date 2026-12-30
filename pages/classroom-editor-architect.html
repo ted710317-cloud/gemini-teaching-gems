@@ -10,494 +10,103 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800&family=Noto+Serif+TC:wght@600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #faf8f4;
-      --surface: #ffffff;
-      --surface-soft: #f3efe7;
-      --border: #e5dfd3;
-      --border-strong: #d4cbb9;
-      --ink: #1e293b;
-      --ink-muted: #475569;
-      --ink-subtle: #64748b;
-      --primary: #0f766e;
-      --primary-hover: #0d5f59;
-      --primary-soft: #e6f4f1;
-      --amber: #b45309;
-      --amber-soft: #fef3c7;
+      --bg: #faf8f4; --surface: #ffffff; --surface-soft: #f3efe7;
+      --border: #e5dfd3; --border-strong: #d4cbb9;
+      --ink: #1e293b; --ink-muted: #475569; --ink-subtle: #64748b;
+      --primary: #0f766e; --primary-hover: #0d5f59; --primary-soft: #e6f4f1;
+      --amber: #b45309; --amber-soft: #fef3c7;
       --shadow-sm: 0 2px 8px rgba(30, 41, 59, 0.05);
       --shadow-md: 0 10px 28px rgba(30, 41, 59, 0.08);
-      --radius-lg: 20px;
-      --radius-md: 14px;
-      --code-bg: #f8fafc;
+      --radius-lg: 20px; --radius-md: 14px; --code-bg: #f8fafc;
     }
     [data-theme="dark"] {
-      --bg: #0f172a;
-      --surface: #1e293b;
-      --surface-soft: #263449;
-      --border: #334155;
-      --border-strong: #475569;
-      --ink: #f1f5f9;
-      --ink-muted: #cbd5e1;
-      --ink-subtle: #94a3b8;
-      --primary: #2dd4bf;
-      --primary-hover: #14b8a6;
-      --primary-soft: rgba(45, 212, 191, 0.14);
-      --amber: #fbbf24;
-      --amber-soft: rgba(251, 191, 36, 0.14);
+      --bg: #0f172a; --surface: #1e293b; --surface-soft: #263449;
+      --border: #334155; --border-strong: #475569;
+      --ink: #f1f5f9; --ink-muted: #cbd5e1; --ink-subtle: #94a3b8;
+      --primary: #2dd4bf; --primary-hover: #14b8a6; --primary-soft: rgba(45, 212, 191, 0.14);
+      --amber: #fbbf24; --amber-soft: rgba(251, 191, 36, 0.14);
       --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.25);
       --shadow-md: 0 12px 30px rgba(0, 0, 0, 0.35);
       --code-bg: #0b1220;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
-    body {
-      font-family: "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Microsoft JhengHei", sans-serif;
-      background: var(--bg);
-      color: var(--ink);
-      line-height: 1.72;
-      transition: background 0.25s ease, color 0.25s ease;
-    }
+    body { font-family: "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Microsoft JhengHei", sans-serif; background: var(--bg); color: var(--ink); line-height: 1.72; transition: background 0.25s ease, color 0.25s ease; }
     a { color: var(--primary); text-decoration: none; }
     a:hover { text-decoration: underline; }
-
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 60;
-      background: rgba(250, 248, 244, 0.92);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border);
-    }
+    .topbar { position: sticky; top: 0; z-index: 60; background: rgba(250, 248, 244, 0.92); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--border); }
     [data-theme="dark"] .topbar { background: rgba(15, 23, 42, 0.92); }
-    .topbar-inner {
-      max-width: 1140px;
-      margin: 0 auto;
-      padding: 12px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 800;
-      font-size: 1rem;
-      color: var(--ink);
-    }
+    .topbar-inner { max-width: 1180px; margin: 0 auto; padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1rem; color: var(--ink); }
     .brand:hover { text-decoration: none; }
-    .brand-icon {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, #0f766e, #0d9488);
-      color: #fff;
-      display: grid;
-      place-items: center;
-      font-size: 1.1rem;
-    }
+    .brand-icon { width: 34px; height: 34px; border-radius: 10px; background: linear-gradient(135deg, #0f766e, #0d9488); color: #fff; display: grid; place-items: center; font-size: 1.1rem; }
     .top-actions { display: flex; align-items: center; gap: 8px; }
-    .top-btn {
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--ink);
-      padding: 7px 12px;
-      border-radius: 10px;
-      cursor: pointer;
-      font-family: inherit;
-      font-size: 0.85rem;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
+    .top-btn { border: 1px solid var(--border); background: var(--surface); color: var(--ink); padding: 7px 12px; border-radius: 10px; cursor: pointer; font-family: inherit; font-size: 0.85rem; font-weight: 700; display: inline-flex; align-items: center; gap: 5px; }
     .top-btn:hover { border-color: var(--primary); color: var(--primary); }
-
-    /* Skill Tabs Bar */
-    .tabs-bar {
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-    }
-    .tabs-inner {
-      max-width: 1140px;
-      margin: 0 auto;
-      padding: 10px 20px;
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      scrollbar-width: thin;
-    }
-    .skill-tab {
-      flex-shrink: 0;
-      padding: 7px 13px;
-      border-radius: 999px;
-      font-size: 0.86rem;
-      font-weight: 700;
-      color: var(--ink-muted);
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      transition: all 0.16s ease;
-      white-space: nowrap;
-    }
-    .skill-tab:hover {
-      border-color: var(--primary);
-      color: var(--primary);
-      text-decoration: none;
-    }
-    .skill-tab.active {
-      background: var(--primary);
-      color: #ffffff;
-      border-color: var(--primary);
-    }
+    .tabs-bar { background: var(--surface); border-bottom: 1px solid var(--border); }
+    .tabs-inner { max-width: 1180px; margin: 0 auto; padding: 10px 20px; display: flex; gap: 7px; overflow-x: auto; scrollbar-width: thin; }
+    .skill-tab { flex-shrink: 0; padding: 6px 12px; border-radius: 999px; font-size: 0.84rem; font-weight: 700; color: var(--ink-muted); background: var(--surface-soft); border: 1px solid var(--border); transition: all 0.16s ease; white-space: nowrap; }
+    .skill-tab:hover { border-color: var(--primary); color: var(--primary); text-decoration: none; }
+    .skill-tab.active { background: var(--primary); color: #ffffff; border-color: var(--primary); }
     [data-theme="dark"] .skill-tab.active { color: #0b1220; }
-
-    .container {
-      max-width: 1040px;
-      margin: 0 auto;
-      padding: 28px 20px 52px;
-    }
-
-    /* Hero Card */
-    .skill-hero {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 34px 36px;
-      box-shadow: var(--shadow-md);
-      margin-bottom: 24px;
-    }
-    .hero-meta {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
-    }
-    .cat-badge {
-      font-size: 0.82rem;
-      font-weight: 700;
-      padding: 4px 12px;
-      border-radius: 999px;
-      background: var(--primary-soft);
-      color: var(--primary);
-    }
-    .slug-badge {
-      font-size: 0.82rem;
-      font-weight: 700;
-      padding: 4px 11px;
-      border-radius: 8px;
-      background: var(--surface-soft);
-      color: var(--ink-muted);
-      font-family: Consolas, monospace;
-    }
-    .hero-title-row {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      margin-bottom: 14px;
-    }
-    .hero-icon {
-      width: 62px;
-      height: 62px;
-      border-radius: 18px;
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      display: grid;
-      place-items: center;
-      font-size: 2.1rem;
-      flex-shrink: 0;
-    }
-    .skill-hero h1 {
-      font-family: "Noto Serif TC", serif;
-      font-size: clamp(1.55rem, 3vw, 2.2rem);
-      line-height: 1.3;
-      font-weight: 800;
-    }
-    .hero-desc {
-      font-size: 1.03rem;
-      color: var(--ink-muted);
-      margin-bottom: 16px;
-    }
-    .audience-line {
-      font-size: 0.92rem;
-      color: var(--ink);
-      background: var(--surface-soft);
-      padding: 10px 14px;
-      border-radius: 10px;
-      margin-bottom: 16px;
-    }
-    .input-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 22px;
-    }
-    .input-tag {
-      font-size: 0.82rem;
-      font-weight: 700;
-      background: var(--surface-soft);
-      color: var(--ink-muted);
-      padding: 4px 11px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-    }
-    .action-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      padding-top: 18px;
-      border-top: 1px solid var(--border);
-    }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      font-family: inherit;
-      font-weight: 700;
-      font-size: 0.92rem;
-      padding: 11px 18px;
-      border-radius: 11px;
-      border: 1px solid transparent;
-      cursor: pointer;
-      transition: all 0.16s ease;
-      text-decoration: none;
-    }
+    .container { max-width: 1040px; margin: 0 auto; padding: 28px 20px 52px; }
+    .skill-hero { background: var(--surface); border: 1px solid var(--border); border-radius: 24px; padding: 34px 36px; box-shadow: var(--shadow-md); margin-bottom: 24px; }
+    .hero-meta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+    .cat-badge { font-size: 0.82rem; font-weight: 700; padding: 4px 12px; border-radius: 999px; background: var(--primary-soft); color: var(--primary); }
+    .slug-badge { font-size: 0.82rem; font-weight: 700; padding: 4px 11px; border-radius: 8px; background: var(--surface-soft); color: var(--ink-muted); font-family: Consolas, monospace; }
+    .hero-title-row { display: flex; align-items: center; gap: 16px; margin-bottom: 14px; }
+    .hero-icon { width: 62px; height: 62px; border-radius: 18px; background: var(--surface-soft); border: 1px solid var(--border); display: grid; place-items: center; font-size: 2.1rem; flex-shrink: 0; }
+    .skill-hero h1 { font-family: "Noto Serif TC", serif; font-size: clamp(1.55rem, 3vw, 2.2rem); line-height: 1.3; font-weight: 800; }
+    .hero-desc { font-size: 1.03rem; color: var(--ink-muted); margin-bottom: 16px; }
+    .audience-line { font-size: 0.92rem; color: var(--ink); background: var(--surface-soft); padding: 10px 14px; border-radius: 10px; margin-bottom: 16px; }
+    .input-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+    .input-tag { font-size: 0.82rem; font-weight: 700; background: var(--surface-soft); color: var(--ink-muted); padding: 4px 11px; border-radius: 8px; border: 1px solid var(--border); }
+    .action-bar { display: flex; flex-wrap: wrap; gap: 10px; padding-top: 18px; border-top: 1px solid var(--border); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; font-family: inherit; font-weight: 700; font-size: 0.92rem; padding: 11px 18px; border-radius: 11px; border: 1px solid transparent; cursor: pointer; transition: all 0.16s ease; text-decoration: none; }
     .btn:hover { text-decoration: none; transform: translateY(-1px); }
-    .btn-primary {
-      background: var(--primary);
-      color: #ffffff;
-      box-shadow: 0 5px 14px rgba(15, 118, 110, 0.24);
-    }
+    .btn-primary { background: var(--primary); color: #ffffff; box-shadow: 0 5px 14px rgba(15, 118, 110, 0.24); }
     [data-theme="dark"] .btn-primary { color: #0b1220; }
     .btn-primary:hover { background: var(--primary-hover); color: #ffffff; }
     [data-theme="dark"] .btn-primary:hover { color: #0b1220; }
-    .btn-secondary {
-      background: var(--surface-soft);
-      color: var(--ink);
-      border-color: var(--border);
-    }
+    .btn-secondary { background: var(--surface-soft); color: var(--ink); border-color: var(--border); }
     .btn-secondary:hover { border-color: var(--primary); color: var(--primary); }
-
-    /* Two-Column Explainer */
-    .explainer-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 18px;
-      margin-bottom: 24px;
-    }
-    .info-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 24px;
-      box-shadow: var(--shadow-sm);
-    }
-    .info-card h2 {
-      font-size: 1.08rem;
-      font-weight: 800;
-      margin-bottom: 12px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .bullet-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .bullet-list li {
-      font-size: 0.92rem;
-      color: var(--ink-muted);
-      padding-left: 22px;
-      position: relative;
-    }
-    .bullet-list li::before {
-      content: "✓";
-      position: absolute;
-      left: 0;
-      top: 0;
-      color: var(--primary);
-      font-weight: 800;
-    }
-
-    /* Prompt Section */
-    .panel-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-sm);
-      overflow: hidden;
-      margin-bottom: 24px;
-    }
-    .panel-head {
-      padding: 18px 24px;
-      background: var(--surface-soft);
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-    .panel-head h2 {
-      font-family: "Noto Serif TC", serif;
-      font-size: 1.2rem;
-      font-weight: 800;
-    }
-    .inner-tabs {
-      display: flex;
-      gap: 8px;
-      padding: 10px 24px 0;
-      border-bottom: 1px solid var(--border);
-      background: var(--surface);
-      flex-wrap: wrap;
-    }
-    .inner-tab-btn {
-      padding: 10px 14px;
-      border: none;
-      border-bottom: 3px solid transparent;
-      background: transparent;
-      color: var(--ink-muted);
-      font-family: inherit;
-      font-size: 0.92rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .inner-tab-btn.active {
-      color: var(--primary);
-      border-bottom-color: var(--primary);
-    }
+    .explainer-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 24px; }
+    .info-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 24px; box-shadow: var(--shadow-sm); }
+    .info-card h2 { font-size: 1.08rem; font-weight: 800; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+    .bullet-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .bullet-list li { font-size: 0.92rem; color: var(--ink-muted); padding-left: 22px; position: relative; }
+    .bullet-list li::before { content: "✓"; position: absolute; left: 0; top: 0; color: var(--primary); font-weight: 800; }
+    .panel-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); overflow: hidden; margin-bottom: 24px; }
+    .panel-head { padding: 18px 24px; background: var(--surface-soft); border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .panel-head h2 { font-family: "Noto Serif TC", serif; font-size: 1.2rem; font-weight: 800; }
+    .inner-tabs { display: flex; gap: 8px; padding: 10px 24px 0; border-bottom: 1px solid var(--border); background: var(--surface); flex-wrap: wrap; }
+    .inner-tab-btn { padding: 10px 14px; border: none; border-bottom: 3px solid transparent; background: transparent; color: var(--ink-muted); font-family: inherit; font-size: 0.92rem; font-weight: 700; cursor: pointer; }
+    .inner-tab-btn.active { color: var(--primary); border-bottom-color: var(--primary); }
     .inner-body { padding: 22px 24px; }
     .tab-pane { display: none; }
     .tab-pane.active { display: flex; flex-direction: column; gap: 16px; }
-    .block-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 8px;
-      flex-wrap: wrap;
-    }
+    .block-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; flex-wrap: wrap; }
     .block-bar h3 { font-size: 0.95rem; font-weight: 800; }
-    .mini-btn {
-      padding: 6px 12px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      border-radius: 8px;
-      border: 1px solid var(--border-strong);
-      background: var(--surface);
-      color: var(--ink);
-      cursor: pointer;
-      font-family: inherit;
-    }
+    .mini-btn { padding: 6px 12px; font-size: 0.82rem; font-weight: 700; border-radius: 8px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--ink); cursor: pointer; font-family: inherit; }
     .mini-btn:hover { border-color: var(--primary); color: var(--primary); }
-    .prompt-pre {
-      background: var(--code-bg);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px 20px;
-      font-family: "Noto Sans TC", Consolas, monospace;
-      font-size: 0.9rem;
-      line-height: 1.72;
-      white-space: pre-wrap;
-      word-break: break-word;
-      color: var(--ink);
-      max-height: 520px;
-      overflow-y: auto;
-    }
-    .field-box {
-      background: var(--code-bg);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 16px;
-      font-size: 0.92rem;
-      white-space: pre-wrap;
-      word-break: break-word;
-    }
-    .sample-box {
-      background: var(--primary-soft);
-      border: 1px solid rgba(15, 118, 110, 0.25);
-      border-radius: 14px;
-      padding: 16px 18px;
-      font-size: 0.94rem;
-      white-space: pre-wrap;
-    }
-    .tips-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .tips-list li {
-      background: var(--surface-soft);
-      padding: 12px 16px;
-      border-radius: 12px;
-      font-size: 0.92rem;
-      color: var(--ink-muted);
-    }
-
-    /* Quick How-to */
-    .howto-strip {
-      background: var(--amber-soft);
-      border: 1px solid rgba(180, 83, 9, 0.24);
-      border-radius: var(--radius-md);
-      padding: 18px 22px;
-      margin-bottom: 26px;
-      font-size: 0.92rem;
-    }
-    .howto-strip strong { color: var(--ink); }
-
-    /* Prev / Next Nav */
-    .pager {
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
-      gap: 12px;
-      align-items: center;
-      margin-top: 28px;
-    }
-    .pager-link {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-      color: var(--ink);
-      box-shadow: var(--shadow-sm);
-    }
+    .prompt-pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px; font-family: "Noto Sans TC", Consolas, monospace; font-size: 0.9rem; line-height: 1.72; white-space: pre-wrap; word-break: break-word; color: var(--ink); max-height: 520px; overflow-y: auto; }
+    .field-box { background: var(--code-bg); border: 1px solid var(--border); border-radius: 12px; padding: 12px 16px; font-size: 0.92rem; white-space: pre-wrap; word-break: break-word; }
+    .sample-box { background: var(--primary-soft); border: 1px solid rgba(15, 118, 110, 0.25); border-radius: 14px; padding: 16px 18px; font-size: 0.94rem; white-space: pre-wrap; }
+    .tips-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .tips-list li { background: var(--surface-soft); padding: 12px 16px; border-radius: 12px; font-size: 0.92rem; color: var(--ink-muted); }
+    .howto-strip { background: var(--amber-soft); border: 1px solid rgba(180, 83, 9, 0.24); border-radius: var(--radius-md); padding: 18px 22px; margin-bottom: 26px; font-size: 0.92rem; }
+    .pager { display: grid; grid-template-columns: 1fr auto 1fr; gap: 12px; align-items: center; margin-top: 28px; }
+    .pager-link { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px 18px; display: flex; flex-direction: column; gap: 3px; color: var(--ink); box-shadow: var(--shadow-sm); }
     .pager-link:hover { border-color: var(--primary); text-decoration: none; }
     .pager-link small { font-size: 0.78rem; color: var(--ink-subtle); font-weight: 700; }
     .pager-link span { font-size: 0.94rem; font-weight: 800; color: var(--primary); }
     .pager-right { text-align: right; }
-
-    .toast {
-      position: fixed;
-      bottom: 28px;
-      left: 50%;
-      transform: translateX(-50%) translateY(90px);
-      background: #0f172a;
-      color: #ffffff;
-      padding: 12px 22px;
-      border-radius: 999px;
-      font-size: 0.92rem;
-      font-weight: 700;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
-      z-index: 200;
-      opacity: 0;
-      transition: transform 0.28s ease, opacity 0.28s ease;
-      pointer-events: none;
-    }
+    .toast { position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%) translateY(90px); background: #0f172a; color: #ffffff; padding: 12px 22px; border-radius: 999px; font-size: 0.92rem; font-weight: 700; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28); z-index: 200; opacity: 0; transition: transform 0.28s ease, opacity 0.28s ease; pointer-events: none; }
     [data-theme="dark"] .toast { background: #2dd4bf; color: #0b1220; }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-
     @media (max-width: 768px) {
       .skill-hero { padding: 24px 20px; }
-      .explainer-grid { grid-template-columns: 1fr; }
-      .pager { grid-template-columns: 1fr; }
+      .explainer-grid, .pager { grid-template-columns: 1fr; }
       .pager-right { text-align: left; }
       .inner-body, .panel-head, .inner-tabs { padding-left: 16px; padding-right: 16px; }
     }
@@ -506,10 +115,7 @@
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <a class="brand" href="../index.html">
-        <span class="brand-icon">🎓</span>
-        <span>班級教學 Gemini 技能分享庫</span>
-      </a>
+      <a class="brand" href="../index.html"><span class="brand-icon">🎓</span><span>班級教學 Gemini 技能分享庫</span></a>
       <div class="top-actions">
         <button class="top-btn" id="shareLinkBtn" type="button">🔗 複製本頁分享連結</button>
         <button class="top-btn" id="themeToggle" type="button"><span id="themeIcon">🌙</span><span id="themeText">深色</span></button>
@@ -517,77 +123,61 @@
     </div>
   </header>
 
-  <nav class="tabs-bar" aria-label="9 大教學技能分頁切換">
+  <nav class="tabs-bar" aria-label="11 大教學技能分頁切換">
     <div class="tabs-inner">
       <a class="skill-tab" href="../index.html">🏠 全部總覽</a>
-        <a class="skill-tab" href="senior-elementary-teacher.html">👩‍🏫 資深導師</a>
-        <a class="skill-tab" href="essay-diagnostic-expert.html">✍️ 會考作文</a>
-        <a class="skill-tab" href="social-4f-evaluator.html">🧠 社會 4F</a>
-        <a class="skill-tab" href="presentation-video-evaluator.html">🎙️ 上台發表</a>
-        <a class="skill-tab" href="math-speaking-evaluator.html">🔢 說數學</a>
-        <a class="skill-tab" href="guidance-record-writer.html">📋 輔導紀錄</a>
-        <a class="skill-tab" href="chinese-math-quiz-designer.html">📝 國數命題</a>
-        <a class="skill-tab" href="eduweb-canvas-workshop.html">🧩 互動教具</a>
-        <a class="skill-tab active" href="classroom-editor-architect.html">🗂️ 親師文書</a>
+      <a class="skill-tab" href="chinese-exam-layout-designer.html">📝 國語考卷</a>
+      <a class="skill-tab" href="math-exam-layout-designer.html">📐 數學考卷</a>
+      <a class="skill-tab" href="social-exam-layout-designer.html">🌏 社會考卷</a>
+      <a class="skill-tab" href="essay-diagnostic-expert.html">✍️ 會考作文</a>
+      <a class="skill-tab" href="social-4f-evaluator.html">🧠 社會 4F</a>
+      <a class="skill-tab" href="presentation-video-evaluator.html">🎙️ 上台發表</a>
+      <a class="skill-tab" href="math-speaking-evaluator.html">🔢 說數學</a>
+      <a class="skill-tab" href="eduweb-canvas-workshop.html">🧩 互動教具</a>
+      <a class="skill-tab" href="senior-elementary-teacher.html">👩‍🏫 資深導師</a>
+      <a class="skill-tab" href="guidance-record-writer.html">📋 輔導紀錄</a>
+      <a class="skill-tab active" href="classroom-editor-architect.html">🗂️ 親師文書</a>
     </div>
   </nav>
 
   <main class="container">
-    <!-- Hero -->
     <section class="skill-hero">
       <div class="hero-meta">
         <span class="cat-badge">班級經營與全科</span>
         <span class="slug-badge">技能代號：@classroom-editor-architect</span>
-        <span class="slug-badge">第 9 / 9 個獨立技能</span>
+        <span class="slug-badge">第 11 / 11 個獨立技能</span>
       </div>
       <div class="hero-title-row">
         <div class="hero-icon">🗂️</div>
         <h1>親師文書潤飾與教學計畫排版架構師</h1>
       </div>
       <p class="hero-desc">把老師零散的口語筆記、班親會重點、校外教學通知或社群共備計畫，瞬間梳理成結構清晰、重點一目了然的專業通知單、計畫書與進度排程表。</p>
-      <div class="audience-line">
-        <strong>👩‍🏫 適合哪些老師？</strong> 需要撰寫班親會通知、校外教學公告、班級經營計畫或社群共備紀錄的導師與行政教師
-      </div>
-      <div class="input-tags">
-        <span class="input-tag">💬 零散筆記／逐字稿</span><span class="input-tag">📄 活動計畫草稿</span><span class="input-tag">📋 班親會資料</span>
-      </div>
+      <div class="audience-line"><strong>👩‍🏫 適合哪些老師？</strong> 需要撰寫班親會通知、校外教學公告、班級經營計畫或社群共備紀錄的導師與行政教師</div>
+      <div class="input-tags"><span class="input-tag">💬 零散筆記／逐字稿</span><span class="input-tag">📄 活動計畫草稿</span><span class="input-tag">📋 班親會資料</span></div>
       <div class="action-bar">
-        <a class="btn btn-primary" href="../downloads/classroom-editor-architect.zip" download="classroom-editor-architect.zip" id="dlZipBtn">
-          📦 只下載本技能上傳包 (.zip)
-        </a>
-        <a class="btn btn-secondary" href="../skills/classroom-editor-architect/SKILL.md" download="classroom-editor-architect-SKILL.md" id="dlMdBtn">
-          📄 只下載本技能獨立檔案 (SKILL.md)
-        </a>
-        <button class="btn btn-secondary" type="button" id="copyHeroMdBtn">
-          📋 一鍵複製完整 SKILL.md
-        </button>
+        <a class="btn btn-primary" href="../downloads/classroom-editor-architect.zip" download="classroom-editor-architect.zip" id="dlZipBtn">📦 只下載本技能上傳包 (.zip)</a>
+        <a class="btn btn-secondary" href="../skills/classroom-editor-architect/SKILL.md" download="classroom-editor-architect-SKILL.md" id="dlMdBtn">📄 只下載本技能獨立檔案 (SKILL.md)</a>
+        <button class="btn btn-secondary" type="button" id="copyHeroMdBtn">📋 一鍵複製完整 SKILL.md</button>
       </div>
     </section>
 
-    <!-- What this skill does -->
     <section class="explainer-grid">
       <div class="info-card">
         <h2>🎯 什麼時候最需要這個技能？</h2>
-        <ul class="bullet-list">
-          <li>手邊有一堆零散的開會重點或待辦筆記，沒時間慢慢修辭排版成正式通知單</li><li>怕發給家長的通知書變成密密麻麻文字牆，導致家長漏看時間、費用或繳交期限</li><li>需要同時發「LINE 班級群組手機好讀版」與「A4 紙本含回條列印版」兩種格式</li>
-        </ul>
+        <ul class="bullet-list"><li>手邊有一堆零散的開會重點或待辦筆記，沒時間慢慢修辭排版成正式通知單</li><li>怕發給家長的通知書變成密密麻麻文字牆，導致家長漏看時間、費用或繳交期限</li><li>需要同時發「LINE 班級群組手機好讀版」與「A4 紙本含回條列印版」兩種格式</li></ul>
       </div>
       <div class="info-card">
         <h2>✨ 裝上後它會幫你產出什麼？</h2>
-        <ul class="bullet-list">
-          <li>運用倒金字塔原則，把時間、地點、需配合事項與截止日置頂，讓家長 30 秒看懂重點</li><li>自動拆解複雜活動為「階段／時間、任務細項、負責對象、準備物品、備援」計畫矩陣表</li><li>支援一鍵產出「LINE 群組短句公告版」與「A4 紙本附虛線回條版」</li><li>精準拿捏對家長（溫暖透明）、對行政（精練務實）、對學年夥伴（高效分工）的語氣</li>
-        </ul>
+        <ul class="bullet-list"><li>運用倒金字塔原則，把時間、地點、需配合事項與截止日置頂，讓家長 30 秒看懂重點</li><li>自動拆解複雜活動為「階段／時間、任務細項、負責對象、準備物品、備援」計畫矩陣表</li><li>支援一鍵產出「LINE 群組短句公告版」與「A4 紙本附虛線回條版」</li><li>精準拿捏對家長（溫暖透明）、對行政（精練務實）、對學年夥伴（高效分工）的語氣</li></ul>
       </div>
     </section>
 
-    <!-- Quick 3-step install strip -->
     <div class="howto-strip">
       <strong>🧭 怎麼把「這一個技能」裝進你的網頁版 Gemini？</strong>
       ① 打開 <a href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer">gemini.google.com</a> → 左側點<strong>「自訂」→「技能（Skills）」→「建立」</strong>。
       ② 選<strong>「上傳技能」</strong>直接匯入上方下載的 <code>classroom-editor-architect.zip</code>（免打字！），或選<strong>「手動建立」</strong>切換下方「三欄位複製」貼上即可！
     </div>
 
-    <!-- Prompt Viewer & Copy -->
     <section class="panel-card">
       <div class="panel-head">
         <h2>📜 本技能完整提示詞（可直接複製或閱讀）</h2>
@@ -642,7 +232,6 @@ description: &quot;專為中小學教師打造的文書潤飾與排版架構師�
 </pre>
           </div>
         </div>
-
         <div class="tab-pane" id="pane-manual">
           <div>
             <div class="block-bar">
@@ -698,11 +287,8 @@ description: &quot;專為中小學教師打造的文書潤飾與排版架構師�
       </div>
     </section>
 
-    <!-- Sample & Tips -->
     <section class="panel-card">
-      <div class="panel-head">
-        <h2>💬 實際操作示範與教室小撇步</h2>
-      </div>
+      <div class="panel-head"><h2>💬 實際操作示範與教室小撇步</h2></div>
       <div class="inner-body" style="display:flex;flex-direction:column;gap:20px;">
         <div>
           <div class="block-bar">
@@ -712,20 +298,15 @@ description: &quot;專為中小學教師打造的文書潤飾與排版架構師�
           <div class="sample-box" id="sampleText">@classroom-editor-architect 下週五要辦班親會，以下是我隨手打的零散重點：晚上 7 點在教室、要講這學期段考時間 11/5-6 和 1/14-15、畢旅暫定明年 3 月、還要提醒家長每天簽聯絡簿看 4F 作業、另外要選兩位班親會代表。請幫我整理成一份溫馨清楚的「班親會邀請通知單（給家長）」以及「班親會 60 分鐘流程表（老師自用）」。</div>
         </div>
         <div>
-          <div class="block-bar">
-            <h3>💡 教學現場實戰建議</h3>
-          </div>
-          <ul class="tips-list">
-            <li>💡 在對話中還可以把這個技能跟 @senior-elementary-teacher 同時疊加使用，一次兼顧資深導師的溫暖語感與編輯專家的高效排版！</li><li>💡 可請它同步輸出「LINE 班級群組精簡貼文版」與「A4 紙本聯絡簿列印版」兩種格式！</li>
-          </ul>
+          <div class="block-bar"><h3>💡 教學現場實戰建議</h3></div>
+          <ul class="tips-list"><li>💡 在對話中還可以把這個技能跟 @senior-elementary-teacher 同時疊加使用，一次兼顧資深導師的溫暖語感與編輯專家的高效排版！</li><li>💡 可請它同步輸出「LINE 班級群組精簡貼文版」與「A4 紙本聯絡簿列印版」兩種格式！</li></ul>
         </div>
       </div>
     </section>
 
-    <!-- Prev / Back / Next -->
     <nav class="pager" aria-label="上下一個技能導覽">
-      <a class="pager-link" href="eduweb-canvas-workshop.html"><small>← 上一個技能</small><span>🧩 互動教學網頁與數位教具工坊（Canvas 版）</span></a>
-      <a class="btn btn-secondary" href="../index.html">🏠 回全部 9 大技能總覽</a>
+      <a class="pager-link" href="guidance-record-writer.html"><small>← 上一個技能</small><span>📋 班級輔導紀錄隨筆客觀化轉寫專家</span></a>
+      <a class="btn btn-secondary" href="../index.html">🏠 回全部 11 大技能總覽</a>
       <div></div>
     </nav>
   </main>
@@ -736,38 +317,19 @@ description: &quot;專為中小學教師打造的文書潤飾與排版架構師�
     (function () {
       const toast = document.getElementById("toast");
       let timer = null;
-      function showToast(msg) {
-        toast.textContent = msg;
-        toast.classList.add("show");
-        clearTimeout(timer);
-        timer = setTimeout(() => toast.classList.remove("show"), 2600);
-      }
+      function showToast(msg) { toast.textContent = msg; toast.classList.add("show"); clearTimeout(timer); timer = setTimeout(() => toast.classList.remove("show"), 2600); }
       async function copyText(text, msg) {
         try {
-          if (navigator.clipboard && window.isSecureContext) {
-            await navigator.clipboard.writeText(text);
-          } else {
-            const ta = document.createElement("textarea");
-            ta.value = text;
-            ta.style.position = "fixed";
-            ta.style.opacity = "0";
-            document.body.appendChild(ta);
-            ta.select();
-            document.execCommand("copy");
-            document.body.removeChild(ta);
-          }
+          if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(text); }
+          else { const ta = document.createElement("textarea"); ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); document.body.removeChild(ta); }
           showToast(msg);
-        } catch (e) {
-          showToast("⚠️ 複製失敗，請手動選取文字複製");
-        }
+        } catch (e) { showToast("⚠️ 複製失敗，請手動選取文字複製"); }
       }
-
       const fullMd = document.getElementById("fullSkillMdText").textContent;
       const fName = document.getElementById("fieldNameText").textContent;
       const fDesc = document.getElementById("fieldDescText").textContent;
       const fInst = document.getElementById("fieldInstText").textContent;
       const sample = document.getElementById("sampleText").textContent;
-
       document.getElementById("copyHeroMdBtn").addEventListener("click", () => copyText(fullMd, "✅ 已複製本技能完整 SKILL.md！"));
       document.getElementById("copyFullBtn").addEventListener("click", () => copyText(fullMd, "✅ 已複製完整 SKILL.md！"));
       document.getElementById("copyNameBtn").addEventListener("click", () => copyText(fName, "✅ 已複製技能名稱！"));
@@ -777,16 +339,12 @@ description: &quot;專為中小學教師打造的文書潤飾與排版架構師�
       document.getElementById("shareLinkBtn").addEventListener("click", () => copyText(window.location.href, "🔗 已複製本技能專屬分享連結，可直接貼給老師夥伴！"));
       document.getElementById("dlZipBtn").addEventListener("click", () => showToast("📦 正在下載單一技能上傳包 (.zip)！"));
       document.getElementById("dlMdBtn").addEventListener("click", () => showToast("📄 正在下載本技能獨立 SKILL.md 檔！"));
-
       const tabBtns = document.querySelectorAll(".inner-tab-btn");
-      tabBtns.forEach((b) => {
-        b.addEventListener("click", () => {
-          tabBtns.forEach((x) => x.classList.toggle("active", x === b));
-          document.getElementById("pane-full").classList.toggle("active", b.dataset.tab === "full");
-          document.getElementById("pane-manual").classList.toggle("active", b.dataset.tab === "manual");
-        });
-      });
-
+      tabBtns.forEach((b) => b.addEventListener("click", () => {
+        tabBtns.forEach((x) => x.classList.toggle("active", x === b));
+        document.getElementById("pane-full").classList.toggle("active", b.dataset.tab === "full");
+        document.getElementById("pane-manual").classList.toggle("active", b.dataset.tab === "manual");
+      }));
       const themeToggle = document.getElementById("themeToggle");
       const themeIcon = document.getElementById("themeIcon");
       const themeText = document.getElementById("themeText");
@@ -797,9 +355,7 @@ description: &quot;專為中小學教師打造的文書潤飾與排版架構師�
         localStorage.setItem("skills-theme", t);
       }
       applyTheme(localStorage.getItem("skills-theme") || "light");
-      themeToggle.addEventListener("click", () => {
-        applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark");
-      });
+      themeToggle.addEventListener("click", () => applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark"));
     })();
   </script>
 </body>

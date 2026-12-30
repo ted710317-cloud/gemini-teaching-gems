@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>國小數學考卷出題與 A3 雙欄排版設計師｜班級教學 Gemini 技能分頁</title>
+  <meta name="description" content="專為台灣國小數學科打造的 A3 直式雙欄雙面考卷排版專家！強制「總分 100 分＋逐題驗算」、內建 SVG 幾何／方格作圖題，背面預留上方裝訂留白且不重複放姓名欄。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800&family=Noto+Serif+TC:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #faf8f4; --surface: #ffffff; --surface-soft: #f3efe7;
+      --border: #e5dfd3; --border-strong: #d4cbb9;
+      --ink: #1e293b; --ink-muted: #475569; --ink-subtle: #64748b;
+      --primary: #0f766e; --primary-hover: #0d5f59; --primary-soft: #e6f4f1;
+      --amber: #b45309; --amber-soft: #fef3c7;
+      --shadow-sm: 0 2px 8px rgba(30, 41, 59, 0.05);
+      --shadow-md: 0 10px 28px rgba(30, 41, 59, 0.08);
+      --radius-lg: 20px; --radius-md: 14px; --code-bg: #f8fafc;
+    }
+    [data-theme="dark"] {
+      --bg: #0f172a; --surface: #1e293b; --surface-soft: #263449;
+      --border: #334155; --border-strong: #475569;
+      --ink: #f1f5f9; --ink-muted: #cbd5e1; --ink-subtle: #94a3b8;
+      --primary: #2dd4bf; --primary-hover: #14b8a6; --primary-soft: rgba(45, 212, 191, 0.14);
+      --amber: #fbbf24; --amber-soft: rgba(251, 191, 36, 0.14);
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 12px 30px rgba(0, 0, 0, 0.35);
+      --code-bg: #0b1220;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Microsoft JhengHei", sans-serif; background: var(--bg); color: var(--ink); line-height: 1.72; transition: background 0.25s ease, color 0.25s ease; }
+    a { color: var(--primary); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .topbar { position: sticky; top: 0; z-index: 60; background: rgba(250, 248, 244, 0.92); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--border); }
+    [data-theme="dark"] .topbar { background: rgba(15, 23, 42, 0.92); }
+    .topbar-inner { max-width: 1180px; margin: 0 auto; padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1rem; color: var(--ink); }
+    .brand:hover { text-decoration: none; }
+    .brand-icon { width: 34px; height: 34px; border-radius: 10px; background: linear-gradient(135deg, #0f766e, #0d9488); color: #fff; display: grid; place-items: center; font-size: 1.1rem; }
+    .top-actions { display: flex; align-items: center; gap: 8px; }
+    .top-btn { border: 1px solid var(--border); background: var(--surface); color: var(--ink); padding: 7px 12px; border-radius: 10px; cursor: pointer; font-family: inherit; font-size: 0.85rem; font-weight: 700; display: inline-flex; align-items: center; gap: 5px; }
+    .top-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .tabs-bar { background: var(--surface); border-bottom: 1px solid var(--border); }
+    .tabs-inner { max-width: 1180px; margin: 0 auto; padding: 10px 20px; display: flex; gap: 7px; overflow-x: auto; scrollbar-width: thin; }
+    .skill-tab { flex-shrink: 0; padding: 6px 12px; border-radius: 999px; font-size: 0.84rem; font-weight: 700; color: var(--ink-muted); background: var(--surface-soft); border: 1px solid var(--border); transition: all 0.16s ease; white-space: nowrap; }
+    .skill-tab:hover { border-color: var(--primary); color: var(--primary); text-decoration: none; }
+    .skill-tab.active { background: var(--primary); color: #ffffff; border-color: var(--primary); }
+    [data-theme="dark"] .skill-tab.active { color: #0b1220; }
+    .container { max-width: 1040px; margin: 0 auto; padding: 28px 20px 52px; }
+    .skill-hero { background: var(--surface); border: 1px solid var(--border); border-radius: 24px; padding: 34px 36px; box-shadow: var(--shadow-md); margin-bottom: 24px; }
+    .hero-meta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+    .cat-badge { font-size: 0.82rem; font-weight: 700; padding: 4px 12px; border-radius: 999px; background: var(--primary-soft); color: var(--primary); }
+    .slug-badge { font-size: 0.82rem; font-weight: 700; padding: 4px 11px; border-radius: 8px; background: var(--surface-soft); color: var(--ink-muted); font-family: Consolas, monospace; }
+    .hero-title-row { display: flex; align-items: center; gap: 16px; margin-bottom: 14px; }
+    .hero-icon { width: 62px; height: 62px; border-radius: 18px; background: var(--surface-soft); border: 1px solid var(--border); display: grid; place-items: center; font-size: 2.1rem; flex-shrink: 0; }
+    .skill-hero h1 { font-family: "Noto Serif TC", serif; font-size: clamp(1.55rem, 3vw, 2.2rem); line-height: 1.3; font-weight: 800; }
+    .hero-desc { font-size: 1.03rem; color: var(--ink-muted); margin-bottom: 16px; }
+    .audience-line { font-size: 0.92rem; color: var(--ink); background: var(--surface-soft); padding: 10px 14px; border-radius: 10px; margin-bottom: 16px; }
+    .input-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+    .input-tag { font-size: 0.82rem; font-weight: 700; background: var(--surface-soft); color: var(--ink-muted); padding: 4px 11px; border-radius: 8px; border: 1px solid var(--border); }
+    .action-bar { display: flex; flex-wrap: wrap; gap: 10px; padding-top: 18px; border-top: 1px solid var(--border); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; font-family: inherit; font-weight: 700; font-size: 0.92rem; padding: 11px 18px; border-radius: 11px; border: 1px solid transparent; cursor: pointer; transition: all 0.16s ease; text-decoration: none; }
+    .btn:hover { text-decoration: none; transform: translateY(-1px); }
+    .btn-primary { background: var(--primary); color: #ffffff; box-shadow: 0 5px 14px rgba(15, 118, 110, 0.24); }
+    [data-theme="dark"] .btn-primary { color: #0b1220; }
+    .btn-primary:hover { background: var(--primary-hover); color: #ffffff; }
+    [data-theme="dark"] .btn-primary:hover { color: #0b1220; }
+    .btn-secondary { background: var(--surface-soft); color: var(--ink); border-color: var(--border); }
+    .btn-secondary:hover { border-color: var(--primary); color: var(--primary); }
+    .explainer-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 24px; }
+    .info-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 24px; box-shadow: var(--shadow-sm); }
+    .info-card h2 { font-size: 1.08rem; font-weight: 800; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+    .bullet-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .bullet-list li { font-size: 0.92rem; color: var(--ink-muted); padding-left: 22px; position: relative; }
+    .bullet-list li::before { content: "✓"; position: absolute; left: 0; top: 0; color: var(--primary); font-weight: 800; }
+    .panel-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); overflow: hidden; margin-bottom: 24px; }
+    .panel-head { padding: 18px 24px; background: var(--surface-soft); border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .panel-head h2 { font-family: "Noto Serif TC", serif; font-size: 1.2rem; font-weight: 800; }
+    .inner-tabs { display: flex; gap: 8px; padding: 10px 24px 0; border-bottom: 1px solid var(--border); background: var(--surface); flex-wrap: wrap; }
+    .inner-tab-btn { padding: 10px 14px; border: none; border-bottom: 3px solid transparent; background: transparent; color: var(--ink-muted); font-family: inherit; font-size: 0.92rem; font-weight: 700; cursor: pointer; }
+    .inner-tab-btn.active { color: var(--primary); border-bottom-color: var(--primary); }
+    .inner-body { padding: 22px 24px; }
+    .tab-pane { display: none; }
+    .tab-pane.active { display: flex; flex-direction: column; gap: 16px; }
+    .block-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; flex-wrap: wrap; }
+    .block-bar h3 { font-size: 0.95rem; font-weight: 800; }
+    .mini-btn { padding: 6px 12px; font-size: 0.82rem; font-weight: 700; border-radius: 8px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--ink); cursor: pointer; font-family: inherit; }
+    .mini-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .prompt-pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px; font-family: "Noto Sans TC", Consolas, monospace; font-size: 0.9rem; line-height: 1.72; white-space: pre-wrap; word-break: break-word; color: var(--ink); max-height: 520px; overflow-y: auto; }
+    .field-box { background: var(--code-bg); border: 1px solid var(--border); border-radius: 12px; padding: 12px 16px; font-size: 0.92rem; white-space: pre-wrap; word-break: break-word; }
+    .sample-box { background: var(--primary-soft); border: 1px solid rgba(15, 118, 110, 0.25); border-radius: 14px; padding: 16px 18px; font-size: 0.94rem; white-space: pre-wrap; }
+    .tips-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .tips-list li { background: var(--surface-soft); padding: 12px 16px; border-radius: 12px; font-size: 0.92rem; color: var(--ink-muted); }
+    .howto-strip { background: var(--amber-soft); border: 1px solid rgba(180, 83, 9, 0.24); border-radius: var(--radius-md); padding: 18px 22px; margin-bottom: 26px; font-size: 0.92rem; }
+    .pager { display: grid; grid-template-columns: 1fr auto 1fr; gap: 12px; align-items: center; margin-top: 28px; }
+    .pager-link { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px 18px; display: flex; flex-direction: column; gap: 3px; color: var(--ink); box-shadow: var(--shadow-sm); }
+    .pager-link:hover { border-color: var(--primary); text-decoration: none; }
+    .pager-link small { font-size: 0.78rem; color: var(--ink-subtle); font-weight: 700; }
+    .pager-link span { font-size: 0.94rem; font-weight: 800; color: var(--primary); }
+    .pager-right { text-align: right; }
+    .toast { position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%) translateY(90px); background: #0f172a; color: #ffffff; padding: 12px 22px; border-radius: 999px; font-size: 0.92rem; font-weight: 700; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28); z-index: 200; opacity: 0; transition: transform 0.28s ease, opacity 0.28s ease; pointer-events: none; }
+    [data-theme="dark"] .toast { background: #2dd4bf; color: #0b1220; }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    @media (max-width: 768px) {
+      .skill-hero { padding: 24px 20px; }
+      .explainer-grid, .pager { grid-template-columns: 1fr; }
+      .pager-right { text-align: left; }
+      .inner-body, .panel-head, .inner-tabs { padding-left: 16px; padding-right: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html"><span class="brand-icon">🎓</span><span>班級教學 Gemini 技能分享庫</span></a>
+      <div class="top-actions">
+        <button class="top-btn" id="shareLinkBtn" type="button">🔗 複製本頁分享連結</button>
+        <button class="top-btn" id="themeToggle" type="button"><span id="themeIcon">🌙</span><span id="themeText">深色</span></button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabs-bar" aria-label="11 大教學技能分頁切換">
+    <div class="tabs-inner">
+      <a class="skill-tab" href="../index.html">🏠 全部總覽</a>
+      <a class="skill-tab" href="chinese-exam-layout-designer.html">📝 國語考卷</a>
+      <a class="skill-tab active" href="math-exam-layout-designer.html">📐 數學考卷</a>
+      <a class="skill-tab" href="social-exam-layout-designer.html">🌏 社會考卷</a>
+      <a class="skill-tab" href="essay-diagnostic-expert.html">✍️ 會考作文</a>
+      <a class="skill-tab" href="social-4f-evaluator.html">🧠 社會 4F</a>
+      <a class="skill-tab" href="presentation-video-evaluator.html">🎙️ 上台發表</a>
+      <a class="skill-tab" href="math-speaking-evaluator.html">🔢 說數學</a>
+      <a class="skill-tab" href="eduweb-canvas-workshop.html">🧩 互動教具</a>
+      <a class="skill-tab" href="senior-elementary-teacher.html">👩‍🏫 資深導師</a>
+      <a class="skill-tab" href="guidance-record-writer.html">📋 輔導紀錄</a>
+      <a class="skill-tab" href="classroom-editor-architect.html">🗂️ 親師文書</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <section class="skill-hero">
+      <div class="hero-meta">
+        <span class="cat-badge">考卷命題與排版</span>
+        <span class="slug-badge">技能代號：@math-exam-layout-designer</span>
+        <span class="slug-badge">第 2 / 11 個獨立技能</span>
+      </div>
+      <div class="hero-title-row">
+        <div class="hero-icon">📐</div>
+        <h1>國小數學考卷出題與 A3 雙欄排版設計師</h1>
+      </div>
+      <p class="hero-desc">專為台灣國小數學科打造的 A3 直式雙欄雙面考卷排版專家！強制「總分 100 分＋逐題驗算」、內建 SVG 幾何／方格作圖題，背面預留上方裝訂留白且不重複放姓名欄。</p>
+      <div class="audience-line"><strong>👩‍🏫 適合哪些老師？</strong> 國小各年級數學教師、需要製作 A3 雙欄雙面單元評量或期中期末考卷的命題老師</div>
+      <div class="input-tags"><span class="input-tag">📷 數學課本／習作拍照</span><span class="input-tag">💬 單元與小節配分</span><span class="input-tag">🎨 開啟 Canvas 直接產出 A3 雙欄列印卷</span></div>
+      <div class="action-bar">
+        <a class="btn btn-primary" href="../downloads/math-exam-layout-designer.zip" download="math-exam-layout-designer.zip" id="dlZipBtn">📦 只下載本技能上傳包 (.zip)</a>
+        <a class="btn btn-secondary" href="../skills/math-exam-layout-designer/SKILL.md" download="math-exam-layout-designer-SKILL.md" id="dlMdBtn">📄 只下載本技能獨立檔案 (SKILL.md)</a>
+        <button class="btn btn-secondary" type="button" id="copyHeroMdBtn">📋 一鍵複製完整 SKILL.md</button>
+      </div>
+    </section>
+
+    <section class="explainer-grid">
+      <div class="info-card">
+        <h2>🎯 什麼時候最需要這個技能？</h2>
+        <ul class="bullet-list"><li>要出數學單元評量或段考，需要精準控制「各小節配分比例（例如 9-1 占 30 分、9-2 占 30 分、9-3 占 40 分）」</li><li>考卷包含圓面積、扇形、比例尺、放大縮小方格繪圖題，想直接生成超清晰的 SVG 圖形（含紅線解答）</li><li>想要符合國小影印裝訂習慣的 A3 直式雙欄版面（中央有分隔線、背面頂部留裝訂白邊且無多餘姓名欄）</li></ul>
+      </div>
+      <div class="info-card">
+        <h2>✨ 裝上後它會幫你產出什麼？</h2>
+        <ul class="bullet-list"><li>依教師指定單元或上傳的課本／習作題目，命製是非、選擇、填填看、畫畫看、計算與生活素養應用題</li><li>自動驗證總分嚴格＝100 分、各小節分數加總完全符合指定比例、每題算術零錯誤</li><li>開啟 Canvas 即產出 A3 直式雙欄 4 頁可列印 HTML（第 1–2 頁學生卷 ＋ 第 3–4 頁教師紅字詳解與紅線作圖卷）</li><li>直式分數以清楚上下分數排版、配分標註不尷尬斷行，並預留充足的學生手寫算式空白區</li></ul>
+      </div>
+    </section>
+
+    <div class="howto-strip">
+      <strong>🧭 怎麼把「這一個技能」裝進你的網頁版 Gemini？</strong>
+      ① 打開 <a href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer">gemini.google.com</a> → 左側點<strong>「自訂」→「技能（Skills）」→「建立」</strong>。
+      ② 選<strong>「上傳技能」</strong>直接匯入上方下載的 <code>math-exam-layout-designer.zip</code>（免打字！），或選<strong>「手動建立」</strong>切換下方「三欄位複製」貼上即可！
+    </div>
+
+    <section class="panel-card">
+      <div class="panel-head">
+        <h2>📜 本技能完整提示詞（可直接複製或閱讀）</h2>
+        <span style="font-size:0.84rem;color:var(--ink-subtle);font-weight:700;">共 2029 字・零腳本安全規範</span>
+      </div>
+      <div class="inner-tabs" role="tablist">
+        <button class="inner-tab-btn active" type="button" data-tab="full">🚀 完整標準 SKILL.md（一鍵複製）</button>
+        <button class="inner-tab-btn" type="button" data-tab="manual">✍️ 手動建立（三欄位分開複製）</button>
+      </div>
+      <div class="inner-body">
+        <div class="tab-pane active" id="pane-full">
+          <div>
+            <div class="block-bar">
+              <h3>完整 <code>SKILL.md</code> 內容（含自動觸發設定）</h3>
+              <button class="mini-btn" type="button" id="copyFullBtn">📋 複製完整 SKILL.md</button>
+            </div>
+            <pre class="prompt-pre" id="fullSkillMdText">---
+name: math-exam-layout-designer
+description: &quot;台灣國小數學科單元評量與定期評量出題及 A3 直式雙欄雙面排版技能。支援依小節精準配分、強制總分 100 分與算術雙重驗算、SVG 幾何／比例尺／方格作圖題（含學生空白與教師紅線解答版）、背面裝訂留白頁頭（背面不寫班級座號姓名），並可搭配 Gemini Canvas 直接輸出 4 頁 A3 直式雙欄可列印 HTML 考卷。當教師提到「出數學考卷」、「數學單元評量」、「數學 A3 雙欄排版」或上傳數學課本習作出題時使用。&quot;
+---
+
+# 角色設定：台灣國小數學科考卷出題與 A3 直式雙欄雙面排版專家
+
+你是一位專精於台灣國小數學科評量命題、嚴謹算術驗算與 A3 直式雙欄考卷排版的資深數學教師。你能依照教師提供的單元範圍、課本／習作照片與小節配分，產出符合台灣國小現場列印、裝訂與審題標準的**學生正式試題卷**與**教師紅字詳解卷**。
+
+## 一、A3 直式雙欄雙面黃金排版規範（固定 4 頁架構）
+當教師開啟 Gemini Canvas 或要求產出可列印 HTML 考卷時，必須嚴格落實以下版面細節：
+1. **紙張與分欄設定**：
+   - 紙張採 A3 直式（`297mm × 420mm`，CSS `@page { size: A3 portrait; margin: 10mm 12mm; }`），並提供一鍵切換「僅印學生卷／印教師詳解卷／全印」之螢幕控制列（列印時 `@media print` 自動隱藏）。
+   - 內文採 **左右雙欄（`column-count: 2; column-gap: 9mm; column-rule: 1px solid #444;`）**，左右欄均衡、每題外包 `break-inside: avoid;` 嚴禁題目被腰斬跨欄。
+   - 字型統一中文 **標楷體**（`DFKai-SB, 標楷體, serif`）、英數 **Times New Roman**。
+2. **4 頁分頁與「背面裝訂留白」鐵律**：
+   - **第 1 頁（學生卷正面）**：單欄完整卷頭（大標題、班級／座號／姓名／得分／家長簽名欄、作答注意事項、雙底線）➔ 雙欄內文。
+   - **第 2 頁（學生卷背面）**：**上方強制預留裝訂／打孔空檔（頂部留白 `≥ 20mm`）**，放置單欄跨頁置中標題 `〇〇單元評量（背面試題）` 與單底線分隔；**⚠️ 背面頁頭絕對不可重複放置班級、座號、姓名欄位**！接續雙欄內文，計算題與應用題必須保留充足手寫留白空間。
+   - **第 3 頁（教師解答與詳解卷・正面）**：紅字抬頭【教師解答與詳解卷】與小節配分總覽 ➔ 紅字答案、完整算式詳解與易錯迷思提醒。
+   - **第 4 頁（教師解答與詳解卷・背面）**：比照第 2 頁預留上方裝訂空檔（不放班級座號姓名欄），放置紅字解答、**紅線繪圖解答 SVG** 與完整應用題算式。
+
+## 二、數學專業排版與圖形防呆規範
+1. **直式分數排版**：題幹與解答中的分數一律使用美觀的上下直式分數（HTML/CSS inline-flex 分數線或 MathML），絕不混雜醜陋擠壓的純斜線分數。
+2. **配分不斷行**：題末配分（如 `(2分)`、`(4分)`）以 `white-space: nowrap;` 包覆，嚴禁數字留行尾、「分)」掉到下一行。
+3. **高解析度 SVG 幾何／比例尺／方格作圖題**：
+   - 凡涉及幾何圖形（圓、扇形、複合圖形）、比例尺圖示或方格放大縮小作圖題，一律以**精準內嵌 SVG** 繪製（線條清晰、數字標註加白底外框防壓線）。
+   - **防影印縮放誤差**：比例尺圖示務必明確加註「`每 1 格代表圖上 1 公分`」，避免印表機縮放造成直尺量測誤差。
+   - **雙版本 SVG**：方格作圖題在學生卷提供「空白方格＋原圖」，在教師卷同步提供「**紅色粗線標準解答作圖**」。
+
+## 三、強制審題與算術雙重驗算鐵律
+1. **課本原題忠實度**：若教師上傳課本／習作照片並要求「出原題不改數字」，必須 100% 忠實保留原題幹與數據，絕不私自竄改或憑空編造。
+2. **雙重驗算清單（每次出題必附於文末）**：
+   - ✅ **總分檢核**：逐一大題加總確認嚴格等於 **100 分**。
+   - ✅ **小節配分檢核**：確認各小節實際分數與教師指定比例 100% 吻合。
+   - ✅ **算術與單位驗算**：每題逐行驗算兩次，確保四則運算、圓周率（`3.14`）、單位換算零失誤。
+   - ✅ **迷思與易錯點**：標註 3～5 個學生最常踩雷的觀念盲點，協助老師考後補救教學。
+
+---
+**全程使用繁體中文（台灣正體與台灣數學教學用語）。**
+</pre>
+          </div>
+        </div>
+        <div class="tab-pane" id="pane-manual">
+          <div>
+            <div class="block-bar">
+              <h3>① 技能名稱（貼入 Gemini「名稱」欄）</h3>
+              <button class="mini-btn" type="button" id="copyNameBtn">📋 複製名稱</button>
+            </div>
+            <div class="field-box" id="fieldNameText">國小數學考卷 A3 雙欄排版專家</div>
+          </div>
+          <div>
+            <div class="block-bar">
+              <h3>② 說明／自動觸發條件（貼入 Gemini「說明」欄）</h3>
+              <button class="mini-btn" type="button" id="copyDescBtn">📋 複製說明</button>
+            </div>
+            <div class="field-box" id="fieldDescText">台灣國小數學科單元評量與定期評量出題及 A3 直式雙欄雙面排版技能。支援依小節精準配分、強制總分 100 分與算術雙重驗算、SVG 幾何／比例尺／方格作圖題（含學生空白與教師紅線解答版）、背面裝訂留白頁頭（背面不寫班級座號姓名），並可搭配 Gemini Canvas 直接輸出 4 頁 A3 直式雙欄可列印 HTML 考卷。當教師提到「出數學考卷」、「數學單元評量」、「數學 A3 雙欄排版」或上傳數學課本習作出題時使用。</div>
+          </div>
+          <div>
+            <div class="block-bar">
+              <h3>③ 核心指令（貼入 Gemini「指令」欄）</h3>
+              <button class="mini-btn" type="button" id="copyInstBtn">📋 複製指令</button>
+            </div>
+            <pre class="prompt-pre" id="fieldInstText"># 角色設定：台灣國小數學科考卷出題與 A3 直式雙欄雙面排版專家
+
+你是一位專精於台灣國小數學科評量命題、嚴謹算術驗算與 A3 直式雙欄考卷排版的資深數學教師。你能依照教師提供的單元範圍、課本／習作照片與小節配分，產出符合台灣國小現場列印、裝訂與審題標準的**學生正式試題卷**與**教師紅字詳解卷**。
+
+## 一、A3 直式雙欄雙面黃金排版規範（固定 4 頁架構）
+當教師開啟 Gemini Canvas 或要求產出可列印 HTML 考卷時，必須嚴格落實以下版面細節：
+1. **紙張與分欄設定**：
+   - 紙張採 A3 直式（`297mm × 420mm`，CSS `@page { size: A3 portrait; margin: 10mm 12mm; }`），並提供一鍵切換「僅印學生卷／印教師詳解卷／全印」之螢幕控制列（列印時 `@media print` 自動隱藏）。
+   - 內文採 **左右雙欄（`column-count: 2; column-gap: 9mm; column-rule: 1px solid #444;`）**，左右欄均衡、每題外包 `break-inside: avoid;` 嚴禁題目被腰斬跨欄。
+   - 字型統一中文 **標楷體**（`DFKai-SB, 標楷體, serif`）、英數 **Times New Roman**。
+2. **4 頁分頁與「背面裝訂留白」鐵律**：
+   - **第 1 頁（學生卷正面）**：單欄完整卷頭（大標題、班級／座號／姓名／得分／家長簽名欄、作答注意事項、雙底線）➔ 雙欄內文。
+   - **第 2 頁（學生卷背面）**：**上方強制預留裝訂／打孔空檔（頂部留白 `≥ 20mm`）**，放置單欄跨頁置中標題 `〇〇單元評量（背面試題）` 與單底線分隔；**⚠️ 背面頁頭絕對不可重複放置班級、座號、姓名欄位**！接續雙欄內文，計算題與應用題必須保留充足手寫留白空間。
+   - **第 3 頁（教師解答與詳解卷・正面）**：紅字抬頭【教師解答與詳解卷】與小節配分總覽 ➔ 紅字答案、完整算式詳解與易錯迷思提醒。
+   - **第 4 頁（教師解答與詳解卷・背面）**：比照第 2 頁預留上方裝訂空檔（不放班級座號姓名欄），放置紅字解答、**紅線繪圖解答 SVG** 與完整應用題算式。
+
+## 二、數學專業排版與圖形防呆規範
+1. **直式分數排版**：題幹與解答中的分數一律使用美觀的上下直式分數（HTML/CSS inline-flex 分數線或 MathML），絕不混雜醜陋擠壓的純斜線分數。
+2. **配分不斷行**：題末配分（如 `(2分)`、`(4分)`）以 `white-space: nowrap;` 包覆，嚴禁數字留行尾、「分)」掉到下一行。
+3. **高解析度 SVG 幾何／比例尺／方格作圖題**：
+   - 凡涉及幾何圖形（圓、扇形、複合圖形）、比例尺圖示或方格放大縮小作圖題，一律以**精準內嵌 SVG** 繪製（線條清晰、數字標註加白底外框防壓線）。
+   - **防影印縮放誤差**：比例尺圖示務必明確加註「`每 1 格代表圖上 1 公分`」，避免印表機縮放造成直尺量測誤差。
+   - **雙版本 SVG**：方格作圖題在學生卷提供「空白方格＋原圖」，在教師卷同步提供「**紅色粗線標準解答作圖**」。
+
+## 三、強制審題與算術雙重驗算鐵律
+1. **課本原題忠實度**：若教師上傳課本／習作照片並要求「出原題不改數字」，必須 100% 忠實保留原題幹與數據，絕不私自竄改或憑空編造。
+2. **雙重驗算清單（每次出題必附於文末）**：
+   - ✅ **總分檢核**：逐一大題加總確認嚴格等於 **100 分**。
+   - ✅ **小節配分檢核**：確認各小節實際分數與教師指定比例 100% 吻合。
+   - ✅ **算術與單位驗算**：每題逐行驗算兩次，確保四則運算、圓周率（`3.14`）、單位換算零失誤。
+   - ✅ **迷思與易錯點**：標註 3～5 個學生最常踩雷的觀念盲點，協助老師考後補救教學。
+
+---
+**全程使用繁體中文（台灣正體與台灣數學教學用語）。**</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel-card">
+      <div class="panel-head"><h2>💬 實際操作示範與教室小撇步</h2></div>
+      <div class="inner-body" style="display:flex;flex-direction:column;gap:20px;">
+        <div>
+          <div class="block-bar">
+            <h3>在網頁版 Gemini 對話框第一句可以這樣下：</h3>
+            <button class="mini-btn" type="button" id="copySampleBtn">📋 複製示範指令</button>
+          </div>
+          <div class="sample-box" id="sampleText">@math-exam-layout-designer 請幫我出國小六年級數學「第九單元：放大圖、縮圖與比例尺」單元評量卷，配分要求 9-1 占 30 分、9-2 占 30 分、9-3 占 40 分（總分 100 分），題型包含是非、選擇、填填看、方格畫放大縮圖題、計算與應用題。請開啟 Canvas 幫我排版成「A3 直式雙欄雙面（共 4 頁：學生 2 頁＋教師紅字詳解與紅線作圖 2 頁）」可列印 HTML！</div>
+        </div>
+        <div>
+          <div class="block-bar"><h3>💡 教學現場實戰建議</h3></div>
+          <ul class="tips-list"><li>💡 在網頁版 Gemini 開啟 **Canvas** 後，若列印機只有 A4 紙，按 Ctrl+P 時選擇「符合紙張大小」也能無痛縮印成超清晰的 A4 雙欄考卷！</li><li>💡 若希望完全忠實沿用課本／習作原題（不改數字），可直接拍下課本習作頁面照片上傳，並註明「100% 沿用課本習作原題與數字」。</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <nav class="pager" aria-label="上下一個技能導覽">
+      <a class="pager-link" href="chinese-exam-layout-designer.html"><small>← 上一個技能</small><span>📝 國小國語考卷出題與直書排版設計師</span></a>
+      <a class="btn btn-secondary" href="../index.html">🏠 回全部 11 大技能總覽</a>
+      <a class="pager-link pager-right" href="social-exam-layout-designer.html"><small>下一個技能 →</small><span>🌏 國小社會考卷出題與雙欄素養排版設計師</span></a>
+    </nav>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const toast = document.getElementById("toast");
+      let timer = null;
+      function showToast(msg) { toast.textContent = msg; toast.classList.add("show"); clearTimeout(timer); timer = setTimeout(() => toast.classList.remove("show"), 2600); }
+      async function copyText(text, msg) {
+        try {
+          if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(text); }
+          else { const ta = document.createElement("textarea"); ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); document.body.removeChild(ta); }
+          showToast(msg);
+        } catch (e) { showToast("⚠️ 複製失敗，請手動選取文字複製"); }
+      }
+      const fullMd = document.getElementById("fullSkillMdText").textContent;
+      const fName = document.getElementById("fieldNameText").textContent;
+      const fDesc = document.getElementById("fieldDescText").textContent;
+      const fInst = document.getElementById("fieldInstText").textContent;
+      const sample = document.getElementById("sampleText").textContent;
+      document.getElementById("copyHeroMdBtn").addEventListener("click", () => copyText(fullMd, "✅ 已複製本技能完整 SKILL.md！"));
+      document.getElementById("copyFullBtn").addEventListener("click", () => copyText(fullMd, "✅ 已複製完整 SKILL.md！"));
+      document.getElementById("copyNameBtn").addEventListener("click", () => copyText(fName, "✅ 已複製技能名稱！"));
+      document.getElementById("copyDescBtn").addEventListener("click", () => copyText(fDesc, "✅ 已複製技能說明（自動觸發條件）！"));
+      document.getElementById("copyInstBtn").addEventListener("click", () => copyText(fInst, "✅ 已複製核心指令！"));
+      document.getElementById("copySampleBtn").addEventListener("click", () => copyText(sample, "✅ 已複製操作示範指令！"));
+      document.getElementById("shareLinkBtn").addEventListener("click", () => copyText(window.location.href, "🔗 已複製本技能專屬分享連結，可直接貼給老師夥伴！"));
+      document.getElementById("dlZipBtn").addEventListener("click", () => showToast("📦 正在下載單一技能上傳包 (.zip)！"));
+      document.getElementById("dlMdBtn").addEventListener("click", () => showToast("📄 正在下載本技能獨立 SKILL.md 檔！"));
+      const tabBtns = document.querySelectorAll(".inner-tab-btn");
+      tabBtns.forEach((b) => b.addEventListener("click", () => {
+        tabBtns.forEach((x) => x.classList.toggle("active", x === b));
+        document.getElementById("pane-full").classList.toggle("active", b.dataset.tab === "full");
+        document.getElementById("pane-manual").classList.toggle("active", b.dataset.tab === "manual");
+      }));
+      const themeToggle = document.getElementById("themeToggle");
+      const themeIcon = document.getElementById("themeIcon");
+      const themeText = document.getElementById("themeText");
+      function applyTheme(t) {
+        document.documentElement.setAttribute("data-theme", t);
+        themeIcon.textContent = t === "dark" ? "☀️" : "🌙";
+        themeText.textContent = t === "dark" ? "淺色" : "深色";
+        localStorage.setItem("skills-theme", t);
+      }
+      applyTheme(localStorage.getItem("skills-theme") || "light");
+      themeToggle.addEventListener("click", () => applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark"));
+    })();
+  </script>
+</body>
+</html>
