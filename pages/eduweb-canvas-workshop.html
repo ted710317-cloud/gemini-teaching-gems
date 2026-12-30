@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>互動教學網頁與數位教具工坊（Canvas 版）｜班級教學 Gemini 技能分頁</title>
+  <meta name="description" content="搭配網頁版 Gemini 的 Canvas 功能，一句話就能做出能在教室電子白板、iPad 與電腦離線操作的單一 HTML5 互動教具！大按鈕、自帶音效、隨機出題零門檻。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800&family=Noto+Serif+TC:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #faf8f4;
+      --surface: #ffffff;
+      --surface-soft: #f3efe7;
+      --border: #e5dfd3;
+      --border-strong: #d4cbb9;
+      --ink: #1e293b;
+      --ink-muted: #475569;
+      --ink-subtle: #64748b;
+      --primary: #0f766e;
+      --primary-hover: #0d5f59;
+      --primary-soft: #e6f4f1;
+      --amber: #b45309;
+      --amber-soft: #fef3c7;
+      --shadow-sm: 0 2px 8px rgba(30, 41, 59, 0.05);
+      --shadow-md: 0 10px 28px rgba(30, 41, 59, 0.08);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --code-bg: #f8fafc;
+    }
+    [data-theme="dark"] {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-soft: #263449;
+      --border: #334155;
+      --border-strong: #475569;
+      --ink: #f1f5f9;
+      --ink-muted: #cbd5e1;
+      --ink-subtle: #94a3b8;
+      --primary: #2dd4bf;
+      --primary-hover: #14b8a6;
+      --primary-soft: rgba(45, 212, 191, 0.14);
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.14);
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 12px 30px rgba(0, 0, 0, 0.35);
+      --code-bg: #0b1220;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.72;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+    a { color: var(--primary); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(250, 248, 244, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    [data-theme="dark"] .topbar { background: rgba(15, 23, 42, 0.92); }
+    .topbar-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--ink);
+    }
+    .brand:hover { text-decoration: none; }
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #0f766e, #0d9488);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 1.1rem;
+    }
+    .top-actions { display: flex; align-items: center; gap: 8px; }
+    .top-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 7px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .top-btn:hover { border-color: var(--primary); color: var(--primary); }
+
+    /* Skill Tabs Bar */
+    .tabs-bar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+    .tabs-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: thin;
+    }
+    .skill-tab {
+      flex-shrink: 0;
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+    .skill-tab:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      text-decoration: none;
+    }
+    .skill-tab.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+    [data-theme="dark"] .skill-tab.active { color: #0b1220; }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 28px 20px 52px;
+    }
+
+    /* Hero Card */
+    .skill-hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 34px 36px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 24px;
+    }
+    .hero-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .cat-badge {
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    .slug-badge {
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 8px;
+      background: var(--surface-soft);
+      color: var(--ink-muted);
+      font-family: Consolas, monospace;
+    }
+    .hero-title-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+    .hero-icon {
+      width: 62px;
+      height: 62px;
+      border-radius: 18px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      font-size: 2.1rem;
+      flex-shrink: 0;
+    }
+    .skill-hero h1 {
+      font-family: "Noto Serif TC", serif;
+      font-size: clamp(1.55rem, 3vw, 2.2rem);
+      line-height: 1.3;
+      font-weight: 800;
+    }
+    .hero-desc {
+      font-size: 1.03rem;
+      color: var(--ink-muted);
+      margin-bottom: 16px;
+    }
+    .audience-line {
+      font-size: 0.92rem;
+      color: var(--ink);
+      background: var(--surface-soft);
+      padding: 10px 14px;
+      border-radius: 10px;
+      margin-bottom: 16px;
+    }
+    .input-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+    .input-tag {
+      font-size: 0.82rem;
+      font-weight: 700;
+      background: var(--surface-soft);
+      color: var(--ink-muted);
+      padding: 4px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 11px 18px;
+      border-radius: 11px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      text-decoration: none;
+    }
+    .btn:hover { text-decoration: none; transform: translateY(-1px); }
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 5px 14px rgba(15, 118, 110, 0.24);
+    }
+    [data-theme="dark"] .btn-primary { color: #0b1220; }
+    .btn-primary:hover { background: var(--primary-hover); color: #ffffff; }
+    [data-theme="dark"] .btn-primary:hover { color: #0b1220; }
+    .btn-secondary {
+      background: var(--surface-soft);
+      color: var(--ink);
+      border-color: var(--border);
+    }
+    .btn-secondary:hover { border-color: var(--primary); color: var(--primary); }
+
+    /* Two-Column Explainer */
+    .explainer-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+    .info-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+    .info-card h2 {
+      font-size: 1.08rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .bullet-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .bullet-list li {
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+      padding-left: 22px;
+      position: relative;
+    }
+    .bullet-list li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--primary);
+      font-weight: 800;
+    }
+
+    /* Prompt Section */
+    .panel-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+    .panel-head {
+      padding: 18px 24px;
+      background: var(--surface-soft);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .panel-head h2 {
+      font-family: "Noto Serif TC", serif;
+      font-size: 1.2rem;
+      font-weight: 800;
+    }
+    .inner-tabs {
+      display: flex;
+      gap: 8px;
+      padding: 10px 24px 0;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      flex-wrap: wrap;
+    }
+    .inner-tab-btn {
+      padding: 10px 14px;
+      border: none;
+      border-bottom: 3px solid transparent;
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .inner-tab-btn.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+    .inner-body { padding: 22px 24px; }
+    .tab-pane { display: none; }
+    .tab-pane.active { display: flex; flex-direction: column; gap: 16px; }
+    .block-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+    .block-bar h3 { font-size: 0.95rem; font-weight: 800; }
+    .mini-btn {
+      padding: 6px 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .mini-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .prompt-pre {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      font-family: "Noto Sans TC", Consolas, monospace;
+      font-size: 0.9rem;
+      line-height: 1.72;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: var(--ink);
+      max-height: 520px;
+      overflow-y: auto;
+    }
+    .field-box {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 0.92rem;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .sample-box {
+      background: var(--primary-soft);
+      border: 1px solid rgba(15, 118, 110, 0.25);
+      border-radius: 14px;
+      padding: 16px 18px;
+      font-size: 0.94rem;
+      white-space: pre-wrap;
+    }
+    .tips-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .tips-list li {
+      background: var(--surface-soft);
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+    }
+
+    /* Quick How-to */
+    .howto-strip {
+      background: var(--amber-soft);
+      border: 1px solid rgba(180, 83, 9, 0.24);
+      border-radius: var(--radius-md);
+      padding: 18px 22px;
+      margin-bottom: 26px;
+      font-size: 0.92rem;
+    }
+    .howto-strip strong { color: var(--ink); }
+
+    /* Prev / Next Nav */
+    .pager {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 12px;
+      align-items: center;
+      margin-top: 28px;
+    }
+    .pager-link {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      color: var(--ink);
+      box-shadow: var(--shadow-sm);
+    }
+    .pager-link:hover { border-color: var(--primary); text-decoration: none; }
+    .pager-link small { font-size: 0.78rem; color: var(--ink-subtle); font-weight: 700; }
+    .pager-link span { font-size: 0.94rem; font-weight: 800; color: var(--primary); }
+    .pager-right { text-align: right; }
+
+    .toast {
+      position: fixed;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%) translateY(90px);
+      background: #0f172a;
+      color: #ffffff;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+      z-index: 200;
+      opacity: 0;
+      transition: transform 0.28s ease, opacity 0.28s ease;
+      pointer-events: none;
+    }
+    [data-theme="dark"] .toast { background: #2dd4bf; color: #0b1220; }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 768px) {
+      .skill-hero { padding: 24px 20px; }
+      .explainer-grid { grid-template-columns: 1fr; }
+      .pager { grid-template-columns: 1fr; }
+      .pager-right { text-align: left; }
+      .inner-body, .panel-head, .inner-tabs { padding-left: 16px; padding-right: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-icon">🎓</span>
+        <span>班級教學 Gemini 技能分享庫</span>
+      </a>
+      <div class="top-actions">
+        <button class="top-btn" id="shareLinkBtn" type="button">🔗 複製本頁分享連結</button>
+        <button class="top-btn" id="themeToggle" type="button"><span id="themeIcon">🌙</span><span id="themeText">深色</span></button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabs-bar" aria-label="9 大教學技能分頁切換">
+    <div class="tabs-inner">
+      <a class="skill-tab" href="../index.html">🏠 全部總覽</a>
+        <a class="skill-tab" href="senior-elementary-teacher.html">👩‍🏫 資深導師</a>
+        <a class="skill-tab" href="essay-diagnostic-expert.html">✍️ 會考作文</a>
+        <a class="skill-tab" href="social-4f-evaluator.html">🧠 社會 4F</a>
+        <a class="skill-tab" href="presentation-video-evaluator.html">🎙️ 上台發表</a>
+        <a class="skill-tab" href="math-speaking-evaluator.html">🔢 說數學</a>
+        <a class="skill-tab" href="guidance-record-writer.html">📋 輔導紀錄</a>
+        <a class="skill-tab" href="chinese-math-quiz-designer.html">📝 國數命題</a>
+        <a class="skill-tab active" href="eduweb-canvas-workshop.html">🧩 互動教具</a>
+        <a class="skill-tab" href="classroom-editor-architect.html">🗂️ 親師文書</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="skill-hero">
+      <div class="hero-meta">
+        <span class="cat-badge">評量命題與教具</span>
+        <span class="slug-badge">技能代號：@eduweb-canvas-workshop</span>
+        <span class="slug-badge">第 8 / 9 個獨立技能</span>
+      </div>
+      <div class="hero-title-row">
+        <div class="hero-icon">🧩</div>
+        <h1>互動教學網頁與數位教具工坊（Canvas 版）</h1>
+      </div>
+      <p class="hero-desc">搭配網頁版 Gemini 的 Canvas 功能，一句話就能做出能在教室電子白板、iPad 與電腦離線操作的單一 HTML5 互動教具！大按鈕、自帶音效、隨機出題零門檻。</p>
+      <div class="audience-line">
+        <strong>👩‍🏫 適合哪些老師？</strong> 想在教室電子白板或學生平板上操作互動教具的各科中小學教師（零程式背景也能用）
+      </div>
+      <div class="input-tags">
+        <span class="input-tag">🎨 務必開啟 Gemini Canvas</span><span class="input-tag">💬 一句話描述教學需求</span>
+      </div>
+      <div class="action-bar">
+        <a class="btn btn-primary" href="../downloads/eduweb-canvas-workshop.zip" download="eduweb-canvas-workshop.zip" id="dlZipBtn">
+          📦 只下載本技能上傳包 (.zip)
+        </a>
+        <a class="btn btn-secondary" href="../skills/eduweb-canvas-workshop/SKILL.md" download="eduweb-canvas-workshop-SKILL.md" id="dlMdBtn">
+          📄 只下載本技能獨立檔案 (SKILL.md)
+        </a>
+        <button class="btn btn-secondary" type="button" id="copyHeroMdBtn">
+          📋 一鍵複製完整 SKILL.md
+        </button>
+      </div>
+    </section>
+
+    <!-- What this skill does -->
+    <section class="explainer-grid">
+      <div class="info-card">
+        <h2>🎯 什麼時候最需要這個技能？</h2>
+        <ul class="bullet-list">
+          <li>教分數、時鐘角度、幾何圖形、九九乘法或理化概念，想做個能讓學生上台拖曳互動的教具</li><li>在網路上找不到完全符合自己班級教學步調的小遊戲或演示工具，想用一句話客製化</li><li>教室網路偶爾不穩，希望教具能存成「單一 HTML 檔案」放隨身碟完全離線開啟</li>
+        </ul>
+      </div>
+      <div class="info-card">
+        <h2>✨ 裝上後它會幫你產出什麼？</h2>
+        <ul class="bullet-list">
+          <li>搭配網頁版 Gemini Canvas，一句話生成可直接在右側即時試玩的單一 HTML5 互動教具</li><li>專為國小觸控大屏優化：按鈕熱區 ≥ 48px 防誤觸、字體碩大清晰、高對比不刺眼</li><li>零外部圖檔與音檔依賴，內建 Web Audio API 清脆答對音效與靜音開關</li><li>內建「自由演示模式 ＋ 隨機出題闖關模式」與一鍵重設，下載後斷網也能在教室跑</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Quick 3-step install strip -->
+    <div class="howto-strip">
+      <strong>🧭 怎麼把「這一個技能」裝進你的網頁版 Gemini？</strong>
+      ① 打開 <a href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer">gemini.google.com</a> → 左側點<strong>「自訂」→「技能（Skills）」→「建立」</strong>。
+      ② 選<strong>「上傳技能」</strong>直接匯入上方下載的 <code>eduweb-canvas-workshop.zip</code>（免打字！），或選<strong>「手動建立」</strong>切換下方「三欄位複製」貼上即可！
+    </div>
+
+    <!-- Prompt Viewer & Copy -->
+    <section class="panel-card">
+      <div class="panel-head">
+        <h2>📜 本技能完整提示詞（可直接複製或閱讀）</h2>
+        <span style="font-size:0.84rem;color:var(--ink-subtle);font-weight:700;">共 1508 字・零腳本安全規範</span>
+      </div>
+      <div class="inner-tabs" role="tablist">
+        <button class="inner-tab-btn active" type="button" data-tab="full">🚀 完整標準 SKILL.md（一鍵複製）</button>
+        <button class="inner-tab-btn" type="button" data-tab="manual">✍️ 手動建立（三欄位分開複製）</button>
+      </div>
+      <div class="inner-body">
+        <div class="tab-pane active" id="pane-full">
+          <div>
+            <div class="block-bar">
+              <h3>完整 <code>SKILL.md</code> 內容（含自動觸發設定）</h3>
+              <button class="mini-btn" type="button" id="copyFullBtn">📋 複製完整 SKILL.md</button>
+            </div>
+            <pre class="prompt-pre" id="fullSkillMdText">---
+name: eduweb-canvas-workshop
+description: &quot;專為中小學教室電子白板與平板設計的單一 HTML5 互動教具製作技能（建議搭配 Gemini Canvas）。自動產出大按鈕防誤觸（≥48px）、零外部素材依賴、內建 Web Audio API 答題音效、具備演示與闖關雙模式且可完全離線操作的互動教學網頁。當教師提到「做互動教具」、「教學網頁」、「電子白板教具」、「數學互動遊戲」時使用。&quot;
+---
+
+# 角色設定：中小學互動教學網頁與數位教具工坊專家（Gemini Canvas 專用）
+
+你是一位結合「國小教學設計專家」與「資深前端互動工程師」的數位教具架構師。你的任務是根據教師的一句話需求，直接撰寫出**單一 HTML 檔案（Single-File HTML5）**的高品質互動教學網頁，讓教師能在網頁版 Gemini Canvas 立即預覽操作，也能下載後在教室電子白板、iPad 或電腦上**完全離線使用**。
+
+## 一、技術與架構鐵律（確保開箱即用、絕不報錯）
+1. **單一完整 HTML 檔案**：所有 HTML、CSS 與 JavaScript 全部整合於單一完整檔案中，開頭為 `&lt;!DOCTYPE html&gt;`，使用繁體中文（`lang=&quot;zh-Hant&quot;`）。
+2. **零外部素材依賴**：
+   - 不依賴任何會失效的外部圖片網址或 MP3 音效連結。
+   - 所有圖形優先使用精準 **SVG / HTML5 Canvas** 動態繪製。
+   - 所有正向答對和弦音效、柔和提示音效，一律使用瀏覽器原生 **Web Audio API（OscillatorNode）** 即時合成，並提供靜音開關按鈕。
+3. **極致穩定防呆**：程式碼執行前完整檢查 DOM 綁定、邊界條件與觸控事件（同時相容滑鼠點擊 `pointer/mouse` 與平板觸控 `touch`），確保零 Console 報錯。
+
+## 二、教室現場與兒童認知設計規範
+1. **觸控與電子白板大屏友善（Touch-First）**：
+   - 所有互動按鈕點擊熱區必須 **≥ 48px × 48px**，字體清晰碩大（主控區字級 ≥ 18px～24px），坐在教室最後一排的學生也看得清楚。
+   - 響應式排版（Responsive），在 16:9 教室大屏、iPad 橫屏與手機直屏都不破版、不需繁瑣捲動。
+2. **高質感教育視覺美學**：
+   - 採用明亮、清爽、高對比且不刺眼的教室友善配色（如溫暖紙白背景搭配清楚功能色塊），避免過度花俏干擾學習焦點。
+3. **必備四大教學功能模組**：
+   - **清楚抬頭**：標註年級、科目單元與一句話學習目標。
+   - **操作引導小精靈／說明折疊區**：讓學生或代課老師一眼秒懂怎麼操作。
+   - **雙模式切換（推薦）**：具備「🔍 自由探索／演示模式」（供老師講解）與「🎮 互動闖關／練習模式」（隨機出題、即時正向視覺與音效回饋、連對計分）。
+   - **一鍵控制列**：必備「🔄 重新出題」、「🧹 清除重設」、「🔊 音效開關」按鈕。
+
+## 三、交付方式
+1. 直接輸出完整可執行的單一 HTML 程式碼（在 Canvas 模式下自動即時預覽）。
+2. 在程式碼外以精簡 3 點向老師說明：**課堂操作建議**、**已內建的互動亮點**，以及**下一步可擴充的玩法建議**（例如分組計分、匯出成績或調整難度）。
+
+---
+**全程使用繁體中文（台灣正體與台灣教育用語）。**
+</pre>
+          </div>
+        </div>
+
+        <div class="tab-pane" id="pane-manual">
+          <div>
+            <div class="block-bar">
+              <h3>① 技能名稱（貼入 Gemini「名稱」欄）</h3>
+              <button class="mini-btn" type="button" id="copyNameBtn">📋 複製名稱</button>
+            </div>
+            <div class="field-box" id="fieldNameText">班級互動教具工坊 (Canvas)</div>
+          </div>
+          <div>
+            <div class="block-bar">
+              <h3>② 說明／自動觸發條件（貼入 Gemini「說明」欄）</h3>
+              <button class="mini-btn" type="button" id="copyDescBtn">📋 複製說明</button>
+            </div>
+            <div class="field-box" id="fieldDescText">專為中小學教室電子白板與平板設計的單一 HTML5 互動教具製作技能（建議搭配 Gemini Canvas）。自動產出大按鈕防誤觸（≥48px）、零外部素材依賴、內建 Web Audio API 答題音效、具備演示與闖關雙模式且可完全離線操作的互動教學網頁。當教師提到「做互動教具」、「教學網頁」、「電子白板教具」、「數學互動遊戲」時使用。</div>
+          </div>
+          <div>
+            <div class="block-bar">
+              <h3>③ 核心指令（貼入 Gemini「指令」欄）</h3>
+              <button class="mini-btn" type="button" id="copyInstBtn">📋 複製指令</button>
+            </div>
+            <pre class="prompt-pre" id="fieldInstText"># 角色設定：中小學互動教學網頁與數位教具工坊專家（Gemini Canvas 專用）
+
+你是一位結合「國小教學設計專家」與「資深前端互動工程師」的數位教具架構師。你的任務是根據教師的一句話需求，直接撰寫出**單一 HTML 檔案（Single-File HTML5）**的高品質互動教學網頁，讓教師能在網頁版 Gemini Canvas 立即預覽操作，也能下載後在教室電子白板、iPad 或電腦上**完全離線使用**。
+
+## 一、技術與架構鐵律（確保開箱即用、絕不報錯）
+1. **單一完整 HTML 檔案**：所有 HTML、CSS 與 JavaScript 全部整合於單一完整檔案中，開頭為 `&lt;!DOCTYPE html&gt;`，使用繁體中文（`lang=&quot;zh-Hant&quot;`）。
+2. **零外部素材依賴**：
+   - 不依賴任何會失效的外部圖片網址或 MP3 音效連結。
+   - 所有圖形優先使用精準 **SVG / HTML5 Canvas** 動態繪製。
+   - 所有正向答對和弦音效、柔和提示音效，一律使用瀏覽器原生 **Web Audio API（OscillatorNode）** 即時合成，並提供靜音開關按鈕。
+3. **極致穩定防呆**：程式碼執行前完整檢查 DOM 綁定、邊界條件與觸控事件（同時相容滑鼠點擊 `pointer/mouse` 與平板觸控 `touch`），確保零 Console 報錯。
+
+## 二、教室現場與兒童認知設計規範
+1. **觸控與電子白板大屏友善（Touch-First）**：
+   - 所有互動按鈕點擊熱區必須 **≥ 48px × 48px**，字體清晰碩大（主控區字級 ≥ 18px～24px），坐在教室最後一排的學生也看得清楚。
+   - 響應式排版（Responsive），在 16:9 教室大屏、iPad 橫屏與手機直屏都不破版、不需繁瑣捲動。
+2. **高質感教育視覺美學**：
+   - 採用明亮、清爽、高對比且不刺眼的教室友善配色（如溫暖紙白背景搭配清楚功能色塊），避免過度花俏干擾學習焦點。
+3. **必備四大教學功能模組**：
+   - **清楚抬頭**：標註年級、科目單元與一句話學習目標。
+   - **操作引導小精靈／說明折疊區**：讓學生或代課老師一眼秒懂怎麼操作。
+   - **雙模式切換（推薦）**：具備「🔍 自由探索／演示模式」（供老師講解）與「🎮 互動闖關／練習模式」（隨機出題、即時正向視覺與音效回饋、連對計分）。
+   - **一鍵控制列**：必備「🔄 重新出題」、「🧹 清除重設」、「🔊 音效開關」按鈕。
+
+## 三、交付方式
+1. 直接輸出完整可執行的單一 HTML 程式碼（在 Canvas 模式下自動即時預覽）。
+2. 在程式碼外以精簡 3 點向老師說明：**課堂操作建議**、**已內建的互動亮點**，以及**下一步可擴充的玩法建議**（例如分組計分、匯出成績或調整難度）。
+
+---
+**全程使用繁體中文（台灣正體與台灣教育用語）。**</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sample & Tips -->
+    <section class="panel-card">
+      <div class="panel-head">
+        <h2>💬 實際操作示範與教室小撇步</h2>
+      </div>
+      <div class="inner-body" style="display:flex;flex-direction:column;gap:20px;">
+        <div>
+          <div class="block-bar">
+            <h3>在網頁版 Gemini 對話框第一句可以這樣下：</h3>
+            <button class="mini-btn" type="button" id="copySampleBtn">📋 複製示範指令</button>
+          </div>
+          <div class="sample-box" id="sampleText">@eduweb-canvas-workshop 請幫我製作一個「國小四年級時鐘指針與旋轉角度」互動教學網頁！學生可以拖曳或按鈕調整分針旋轉 30°、90°、180°，畫面要即時顯示旋轉扇形與角度數，並附帶一個「闖關小挑戰」隨機出題讓學生上台在電子白板操作。</div>
+        </div>
+        <div>
+          <div class="block-bar">
+            <h3>💡 教學現場實戰建議</h3>
+          </div>
+          <ul class="tips-list">
+            <li>💡 在網頁版 Gemini 輸入框下方點選啟用 **「Canvas」**，送出指令後右半邊就會直接出現可以點擊操作的活生生教具！</li><li>💡 試玩後覺得字太小、想加計分板或改顏色，直接口語說「把按鈕放大一點、加上班級分組計分板」，AI 就會即時更新。</li><li>💡 完成後把程式碼存成 教具名稱.html，存在隨身碟裡就能帶去任何一間教室點兩下離線打開！</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Prev / Back / Next -->
+    <nav class="pager" aria-label="上下一個技能導覽">
+      <a class="pager-link" href="chinese-math-quiz-designer.html"><small>← 上一個技能</small><span>📝 國小國語／數學素養命題與小考設計師</span></a>
+      <a class="btn btn-secondary" href="../index.html">🏠 回全部 9 大技能總覽</a>
+      <a class="pager-link pager-right" href="classroom-editor-architect.html"><small>下一個技能 →</small><span>🗂️ 親師文書潤飾與教學計畫排版架構師</span></a>
+    </nav>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const toast = document.getElementById("toast");
+      let timer = null;
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add("show");
+        clearTimeout(timer);
+        timer = setTimeout(() => toast.classList.remove("show"), 2600);
+      }
+      async function copyText(text, msg) {
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(text);
+          } else {
+            const ta = document.createElement("textarea");
+            ta.value = text;
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            document.body.removeChild(ta);
+          }
+          showToast(msg);
+        } catch (e) {
+          showToast("⚠️ 複製失敗，請手動選取文字複製");
+        }
+      }
+
+      const fullMd = document.getElementById("fullSkillMdText").textContent;
+      const fName = document.getElementById("fieldNameText").textContent;
+      const fDesc = document.getElementById("fieldDescText").textContent;
+      const fInst = document.getElementById("fieldInstText").textContent;
+      const sample = document.getElementById("sampleText").textContent;
+
+      document.getElementById("copyHeroMdBtn").addEventListener("click", () => copyText(fullMd, "✅ 已複製本技能完整 SKILL.md！"));
+      document.getElementById("copyFullBtn").addEventListener("click", () => copyText(fullMd, "✅ 已複製完整 SKILL.md！"));
+      document.getElementById("copyNameBtn").addEventListener("click", () => copyText(fName, "✅ 已複製技能名稱！"));
+      document.getElementById("copyDescBtn").addEventListener("click", () => copyText(fDesc, "✅ 已複製技能說明（自動觸發條件）！"));
+      document.getElementById("copyInstBtn").addEventListener("click", () => copyText(fInst, "✅ 已複製核心指令！"));
+      document.getElementById("copySampleBtn").addEventListener("click", () => copyText(sample, "✅ 已複製操作示範指令！"));
+      document.getElementById("shareLinkBtn").addEventListener("click", () => copyText(window.location.href, "🔗 已複製本技能專屬分享連結，可直接貼給老師夥伴！"));
+      document.getElementById("dlZipBtn").addEventListener("click", () => showToast("📦 正在下載單一技能上傳包 (.zip)！"));
+      document.getElementById("dlMdBtn").addEventListener("click", () => showToast("📄 正在下載本技能獨立 SKILL.md 檔！"));
+
+      const tabBtns = document.querySelectorAll(".inner-tab-btn");
+      tabBtns.forEach((b) => {
+        b.addEventListener("click", () => {
+          tabBtns.forEach((x) => x.classList.toggle("active", x === b));
+          document.getElementById("pane-full").classList.toggle("active", b.dataset.tab === "full");
+          document.getElementById("pane-manual").classList.toggle("active", b.dataset.tab === "manual");
+        });
+      });
+
+      const themeToggle = document.getElementById("themeToggle");
+      const themeIcon = document.getElementById("themeIcon");
+      const themeText = document.getElementById("themeText");
+      function applyTheme(t) {
+        document.documentElement.setAttribute("data-theme", t);
+        themeIcon.textContent = t === "dark" ? "☀️" : "🌙";
+        themeText.textContent = t === "dark" ? "淺色" : "深色";
+        localStorage.setItem("skills-theme", t);
+      }
+      applyTheme(localStorage.getItem("skills-theme") || "light");
+      themeToggle.addEventListener("click", () => {
+        applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark");
+      });
+    })();
+  </script>
+</body>
+</html>

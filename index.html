@@ -144,6 +144,45 @@
     }
     .theme-btn:hover { border-color: var(--primary); }
 
+    /* Skill Tabs Bar */
+    .tabs-bar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+    .tabs-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: thin;
+    }
+    .skill-tab {
+      flex-shrink: 0;
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      transition: all 0.16s ease;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+    .skill-tab:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      text-decoration: none;
+    }
+    .skill-tab.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+    [data-theme="dark"] .skill-tab.active { color: #0b1220; }
+
     /* Container */
     .container {
       max-width: 1200px;
@@ -557,12 +596,12 @@
     }
     .card-actions-row {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
     }
     .card-btn {
-      padding: 10px 12px;
-      font-size: 0.88rem;
+      padding: 9px 8px;
+      font-size: 0.82rem;
       font-weight: 700;
       border-radius: 10px;
       border: 1px solid var(--border);
@@ -571,9 +610,10 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 5px;
       transition: all 0.16s ease;
       text-decoration: none;
+      white-space: nowrap;
     }
     .card-btn:hover { text-decoration: none; }
     .card-btn-zip {
@@ -581,6 +621,8 @@
       color: #ffffff;
       border-color: var(--primary);
       width: 100%;
+      padding: 10px 12px;
+      font-size: 0.89rem;
     }
     [data-theme="dark"] .card-btn-zip { color: #0b1220; }
     .card-btn-zip:hover {
@@ -946,6 +988,22 @@
     </div>
   </header>
 
+  <!-- 9-Skill Individual Tab Navigation Bar -->
+  <nav class="tabs-bar" aria-label="9 大教學技能獨立分頁切換">
+    <div class="tabs-inner">
+      <a class="skill-tab active" href="index.html">🏠 全部總覽</a>
+      <a class="skill-tab" href="pages/senior-elementary-teacher.html">👩‍🏫 資深導師</a>
+      <a class="skill-tab" href="pages/essay-diagnostic-expert.html">✍️ 會考作文</a>
+      <a class="skill-tab" href="pages/social-4f-evaluator.html">🧠 社會 4F</a>
+      <a class="skill-tab" href="pages/presentation-video-evaluator.html">🎙️ 上台發表</a>
+      <a class="skill-tab" href="pages/math-speaking-evaluator.html">🔢 說數學</a>
+      <a class="skill-tab" href="pages/guidance-record-writer.html">📋 輔導紀錄</a>
+      <a class="skill-tab" href="pages/chinese-math-quiz-designer.html">📝 國數命題</a>
+      <a class="skill-tab" href="pages/eduweb-canvas-workshop.html">🧩 互動教具</a>
+      <a class="skill-tab" href="pages/classroom-editor-architect.html">🗂️ 親師文書</a>
+    </div>
+  </nav>
+
   <main class="container">
     <!-- Hero -->
     <section class="hero">
@@ -953,12 +1011,12 @@
         <div class="hero-pill">✨ 對應新版網頁版 Gemini「技能 (Skills)」・標準 SKILL.md 可直接上傳匯入</div>
         <h1>把資深導師的班級實戰經驗，<br />打包成可直接上傳網頁版 Gemini 的教學技能！</h1>
         <p class="hero-sub">
-          Google 已將網頁版 Gemini 的舊版 Gems 全面升級為更強大的<strong>「技能（Skills）」</strong>！本頁精選 <strong>9 大班級教學核心技能</strong>——涵蓋會考作文診斷、4F 社會反思、上台發表與說數學影音批改、輔導紀錄轉寫、國數命題與 Canvas 互動教具。每項技能皆已封裝為標準 <strong><code>SKILL.md</code> 與可直接上傳的 <code>.zip</code> 技能包</strong>（也支援手動三欄位複製），讓全台老師 1 分鐘就能裝進自己的 Gemini！
+          Google 已將網頁版 Gemini 升級為更彈性的<strong>「技能（Skills）」</strong>！本頁精選 <strong>9 大班級教學核心技能</strong>——<strong>不用一次全部打包</strong>，每個技能都設有<strong>獨立介紹分頁、獨立 <code>SKILL.md</code> 檔與單一 <code>.zip</code> 上傳包</strong>。老師可自由瀏覽各分頁了解用途，只挑選、複製或下載自己班級真正需要的技能！
         </p>
         <div class="hero-actions">
-          <a href="#skills" class="btn btn-primary">🚀 瀏覽 9 大班級教學技能</a>
-          <a href="downloads/all-9-classroom-skills.zip" download class="btn btn-secondary">📦 一次打包下載全部 9 個技能 (.zip)</a>
-          <a href="#guide" class="btn btn-outline">📖 怎麼新增到我的 Gemini 技能？</a>
+          <a href="#skills" class="btn btn-primary">🚀 自由挑選單一教學技能</a>
+          <a href="#guide" class="btn btn-secondary">📖 怎麼新增到我的 Gemini 技能？</a>
+          <a href="downloads/all-9-classroom-skills.zip" download class="btn btn-outline">📦 選配：一次打包全部 9 個 (.zip)</a>
         </div>
         <div class="hero-stats">
           <div class="stat-item">
@@ -1024,8 +1082,8 @@
     <section id="skills" class="section">
       <div class="section-head">
         <div>
-          <h2 class="section-title">📚 班級教學 9 大可匯入技能庫</h2>
-          <p class="section-desc">每張卡片都可以直接下載 <code>.zip</code> 技能包上傳網頁版 Gemini，或點「檢視／手動複製」取得 <code>SKILL.md</code> 與三欄位文字。</p>
+          <h2 class="section-title">📚 班級教學 9 大獨立技能庫（自由挑選，免全打包）</h2>
+          <p class="section-desc">點擊卡片主按鈕可進入該技能的<strong>獨立專屬分頁</strong>細讀用途與完整提示詞；也可直接只下載單一 <code>.zip</code>、單一 <code>SKILL.md</code> 或一鍵複製。</p>
         </div>
       </div>
 
@@ -1312,15 +1370,18 @@
               ${s.highlights.map((h) => `<li>${escapeHtml(h)}</li>`).join("")}
             </ul>
             <div class="card-actions">
-              <a class="card-btn card-btn-zip" href="downloads/${escapeHtml(s.skillSlug)}.zip" download="${escapeHtml(s.skillSlug)}.zip" data-action="zip" data-id="${escapeHtml(s.id)}">
-                📦 下載技能包 (.zip) 直接上傳
+              <a class="card-btn card-btn-zip" href="pages/${escapeHtml(s.skillSlug)}.html">
+                📖 進入獨立分頁（看介紹＋複製提示詞）
               </a>
               <div class="card-actions-row">
-                <button class="card-btn card-btn-view" type="button" data-action="view" data-id="${escapeHtml(s.id)}">
-                  👁️ 檢視／手動建立
-                </button>
+                <a class="card-btn card-btn-view" href="downloads/${escapeHtml(s.skillSlug)}.zip" download="${escapeHtml(s.skillSlug)}.zip" data-action="zip" data-id="${escapeHtml(s.id)}">
+                  📦 單一 .zip
+                </a>
+                <a class="card-btn card-btn-view" href="skills/${escapeHtml(s.skillSlug)}/SKILL.md" download="${escapeHtml(s.skillSlug)}-SKILL.md" data-action="dl-md" data-id="${escapeHtml(s.id)}">
+                  📄 SKILL.md
+                </a>
                 <button class="card-btn card-btn-view" type="button" data-action="copy-md" data-id="${escapeHtml(s.id)}">
-                  📋 複製 SKILL.md
+                  📋 複製
                 </button>
               </div>
             </div>
@@ -1384,7 +1445,9 @@
         } else if (action === "copy-md") {
           copyText(buildSkillMd(skill), `✅ 已複製「${skill.displayName}」標準 SKILL.md！`);
         } else if (action === "zip") {
-          showToast(`📦 正在下載「${skill.skillSlug}.zip」，可至 Gemini 技能頁直接上傳！`);
+          showToast(`📦 正在下載單一技能包「${skill.skillSlug}.zip」！`);
+        } else if (action === "dl-md") {
+          showToast(`📄 正在下載「${skill.skillSlug}-SKILL.md」獨立檔案！`);
         }
       });
 

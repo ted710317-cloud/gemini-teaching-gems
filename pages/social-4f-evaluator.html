@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>社會課 4F 動態反思心得評分專家｜班級教學 Gemini 技能分頁</title>
+  <meta name="description" content="專為 4F 動態反思法（Facts／Feelings／Findings／Future）打造的嚴謹批改專家，杜絕學生抄課文或喊空洞口號，一鍵產出全班檢核總表與溫暖修改指引。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800&family=Noto+Serif+TC:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #faf8f4;
+      --surface: #ffffff;
+      --surface-soft: #f3efe7;
+      --border: #e5dfd3;
+      --border-strong: #d4cbb9;
+      --ink: #1e293b;
+      --ink-muted: #475569;
+      --ink-subtle: #64748b;
+      --primary: #0f766e;
+      --primary-hover: #0d5f59;
+      --primary-soft: #e6f4f1;
+      --amber: #b45309;
+      --amber-soft: #fef3c7;
+      --shadow-sm: 0 2px 8px rgba(30, 41, 59, 0.05);
+      --shadow-md: 0 10px 28px rgba(30, 41, 59, 0.08);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --code-bg: #f8fafc;
+    }
+    [data-theme="dark"] {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-soft: #263449;
+      --border: #334155;
+      --border-strong: #475569;
+      --ink: #f1f5f9;
+      --ink-muted: #cbd5e1;
+      --ink-subtle: #94a3b8;
+      --primary: #2dd4bf;
+      --primary-hover: #14b8a6;
+      --primary-soft: rgba(45, 212, 191, 0.14);
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.14);
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 12px 30px rgba(0, 0, 0, 0.35);
+      --code-bg: #0b1220;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.72;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+    a { color: var(--primary); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(250, 248, 244, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    [data-theme="dark"] .topbar { background: rgba(15, 23, 42, 0.92); }
+    .topbar-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--ink);
+    }
+    .brand:hover { text-decoration: none; }
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #0f766e, #0d9488);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 1.1rem;
+    }
+    .top-actions { display: flex; align-items: center; gap: 8px; }
+    .top-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 7px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .top-btn:hover { border-color: var(--primary); color: var(--primary); }
+
+    /* Skill Tabs Bar */
+    .tabs-bar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+    .tabs-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: thin;
+    }
+    .skill-tab {
+      flex-shrink: 0;
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+    .skill-tab:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      text-decoration: none;
+    }
+    .skill-tab.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+    [data-theme="dark"] .skill-tab.active { color: #0b1220; }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 28px 20px 52px;
+    }
+
+    /* Hero Card */
+    .skill-hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 34px 36px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 24px;
+    }
+    .hero-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .cat-badge {
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    .slug-badge {
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 8px;
+      background: var(--surface-soft);
+      color: var(--ink-muted);
+      font-family: Consolas, monospace;
+    }
+    .hero-title-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+    .hero-icon {
+      width: 62px;
+      height: 62px;
+      border-radius: 18px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      font-size: 2.1rem;
+      flex-shrink: 0;
+    }
+    .skill-hero h1 {
+      font-family: "Noto Serif TC", serif;
+      font-size: clamp(1.55rem, 3vw, 2.2rem);
+      line-height: 1.3;
+      font-weight: 800;
+    }
+    .hero-desc {
+      font-size: 1.03rem;
+      color: var(--ink-muted);
+      margin-bottom: 16px;
+    }
+    .audience-line {
+      font-size: 0.92rem;
+      color: var(--ink);
+      background: var(--surface-soft);
+      padding: 10px 14px;
+      border-radius: 10px;
+      margin-bottom: 16px;
+    }
+    .input-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+    .input-tag {
+      font-size: 0.82rem;
+      font-weight: 700;
+      background: var(--surface-soft);
+      color: var(--ink-muted);
+      padding: 4px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 11px 18px;
+      border-radius: 11px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      text-decoration: none;
+    }
+    .btn:hover { text-decoration: none; transform: translateY(-1px); }
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 5px 14px rgba(15, 118, 110, 0.24);
+    }
+    [data-theme="dark"] .btn-primary { color: #0b1220; }
+    .btn-primary:hover { background: var(--primary-hover); color: #ffffff; }
+    [data-theme="dark"] .btn-primary:hover { color: #0b1220; }
+    .btn-secondary {
+      background: var(--surface-soft);
+      color: var(--ink);
+      border-color: var(--border);
+    }
+    .btn-secondary:hover { border-color: var(--primary); color: var(--primary); }
+
+    /* Two-Column Explainer */
+    .explainer-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+    .info-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+    .info-card h2 {
+      font-size: 1.08rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .bullet-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .bullet-list li {
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+      padding-left: 22px;
+      position: relative;
+    }
+    .bullet-list li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--primary);
+      font-weight: 800;
+    }
+
+    /* Prompt Section */
+    .panel-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+    .panel-head {
+      padding: 18px 24px;
+      background: var(--surface-soft);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .panel-head h2 {
+      font-family: "Noto Serif TC", serif;
+      font-size: 1.2rem;
+      font-weight: 800;
+    }
+    .inner-tabs {
+      display: flex;
+      gap: 8px;
+      padding: 10px 24px 0;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      flex-wrap: wrap;
+    }
+    .inner-tab-btn {
+      padding: 10px 14px;
+      border: none;
+      border-bottom: 3px solid transparent;
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .inner-tab-btn.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+    .inner-body { padding: 22px 24px; }
+    .tab-pane { display: none; }
+    .tab-pane.active { display: flex; flex-direction: column; gap: 16px; }
+    .block-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+    .block-bar h3 { font-size: 0.95rem; font-weight: 800; }
+    .mini-btn {
+      padding: 6px 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .mini-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .prompt-pre {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      font-family: "Noto Sans TC", Consolas, monospace;
+      font-size: 0.9rem;
+      line-height: 1.72;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: var(--ink);
+      max-height: 520px;
+      overflow-y: auto;
+    }
+    .field-box {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 0.92rem;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .sample-box {
+      background: var(--primary-soft);
+      border: 1px solid rgba(15, 118, 110, 0.25);
+      border-radius: 14px;
+      padding: 16px 18px;
+      font-size: 0.94rem;
+      white-space: pre-wrap;
+    }
+    .tips-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .tips-list li {
+      background: var(--surface-soft);
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+    }
+
+    /* Quick How-to */
+    .howto-strip {
+      background: var(--amber-soft);
+      border: 1px solid rgba(180, 83, 9, 0.24);
+      border-radius: var(--radius-md);
+      padding: 18px 22px;
+      margin-bottom: 26px;
+      font-size: 0.92rem;
+    }
+    .howto-strip strong { color: var(--ink); }
+
+    /* Prev / Next Nav */
+    .pager {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 12px;
+      align-items: center;
+      margin-top: 28px;
+    }
+    .pager-link {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      color: var(--ink);
+      box-shadow: var(--shadow-sm);
+    }
+    .pager-link:hover { border-color: var(--primary); text-decoration: none; }
+    .pager-link small { font-size: 0.78rem; color: var(--ink-subtle); font-weight: 700; }
+    .pager-link span { font-size: 0.94rem; font-weight: 800; color: var(--primary); }
+    .pager-right { text-align: right; }
+
+    .toast {
+      position: fixed;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%) translateY(90px);
+      background: #0f172a;
+      color: #ffffff;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+      z-index: 200;
+      opacity: 0;
+      transition: transform 0.28s ease, opacity 0.28s ease;
+      pointer-events: none;
+    }
+    [data-theme="dark"] .toast { background: #2dd4bf; color: #0b1220; }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 768px) {
+      .skill-hero { padding: 24px 20px; }
+      .explainer-grid { grid-template-columns: 1fr; }
+      .pager { grid-template-columns: 1fr; }
+      .pager-right { text-align: left; }
+      .inner-body, .panel-head, .inner-tabs { padding-left: 16px; padding-right: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-icon">🎓</span>
+        <span>班級教學 Gemini 技能分享庫</span>
+      </a>
+      <div class="top-actions">
+        <button class="top-btn" id="shareLinkBtn" type="button">🔗 複製本頁分享連結</button>
+        <button class="top-btn" id="themeToggle" type="button"><span id="themeIcon">🌙</span><span id="themeText">深色</span></button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabs-bar" aria-label="9 大教學技能分頁切換">
+    <div class="tabs-inner">
+      <a class="skill-tab" href="../index.html">🏠 全部總覽</a>
+        <a class="skill-tab" href="senior-elementary-teacher.html">👩‍🏫 資深導師</a>
+        <a class="skill-tab" href="essay-diagnostic-expert.html">✍️ 會考作文</a>
+        <a class="skill-tab active" href="social-4f-evaluator.html">🧠 社會 4F</a>
+        <a class="skill-tab" href="presentation-video-evaluator.html">🎙️ 上台發表</a>
+        <a class="skill-tab" href="math-speaking-evaluator.html">🔢 說數學</a>
+        <a class="skill-tab" href="guidance-record-writer.html">📋 輔導紀錄</a>
+        <a class="skill-tab" href="chinese-math-quiz-designer.html">📝 國數命題</a>
+        <a class="skill-tab" href="eduweb-canvas-workshop.html">🧩 互動教具</a>
+        <a class="skill-tab" href="classroom-editor-architect.html">🗂️ 親師文書</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="skill-hero">
+      <div class="hero-meta">
+        <span class="cat-badge">社會思辨與反思</span>
+        <span class="slug-badge">技能代號：@social-4f-evaluator</span>
+        <span class="slug-badge">第 3 / 9 個獨立技能</span>
+      </div>
+      <div class="hero-title-row">
+        <div class="hero-icon">🧠</div>
+        <h1>社會課 4F 動態反思心得評分專家</h1>
+      </div>
+      <p class="hero-desc">專為 4F 動態反思法（Facts／Feelings／Findings／Future）打造的嚴謹批改專家，杜絕學生抄課文或喊空洞口號，一鍵產出全班檢核總表與溫暖修改指引。</p>
+      <div class="audience-line">
+        <strong>👩‍🏫 適合哪些老師？</strong> 國小高年級與國中社會科教師、導入 4F 動態反思學習單的各科老師
+      </div>
+      <div class="input-tags">
+        <span class="input-tag">💬 貼上單篇或全班心得</span><span class="input-tag">📷 心得照片／截圖</span><span class="input-tag">📄 課本重點圖</span>
+      </div>
+      <div class="action-bar">
+        <a class="btn btn-primary" href="../downloads/social-4f-evaluator.zip" download="social-4f-evaluator.zip" id="dlZipBtn">
+          📦 只下載本技能上傳包 (.zip)
+        </a>
+        <a class="btn btn-secondary" href="../skills/social-4f-evaluator/SKILL.md" download="social-4f-evaluator-SKILL.md" id="dlMdBtn">
+          📄 只下載本技能獨立檔案 (SKILL.md)
+        </a>
+        <button class="btn btn-secondary" type="button" id="copyHeroMdBtn">
+          📋 一鍵複製完整 SKILL.md
+        </button>
+      </div>
+    </section>
+
+    <!-- What this skill does -->
+    <section class="explainer-grid">
+      <div class="info-card">
+        <h2>🎯 什麼時候最需要這個技能？</h2>
+        <ul class="bullet-list">
+          <li>收齊全班社會課 4F 反思作業，想快速篩出哪些學生只寫「很開心／當好人」需要退件重寫</li><li>希望批改標準全班一致，不因改到第 25 份累了就放水或標準不一</li><li>想同時拿到「全班過關檢核總表」與「可直接發還或貼看板的溫暖修改小卡」</li>
+        </ul>
+      </div>
+      <div class="info-card">
+        <h2>✨ 裝上後它會幫你產出什麼？</h2>
+        <ul class="bullet-list">
+          <li>逐一核對 Facts（必含課本重點）、Feelings（具層次感受）、Findings（深層啟發）、Future（日常可行行動）</li><li>自動判定【優等 🌟】、【通過 ✅】或【需修改 ❌】並精準指出缺了哪個 F</li><li>產出全班一目了然的 Markdown 批改總表（含字數與四項打勾／打叉）</li><li>為每位學生寫好 60–90 字溫暖正向的個別修改引導，連舉例都幫學生想好</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Quick 3-step install strip -->
+    <div class="howto-strip">
+      <strong>🧭 怎麼把「這一個技能」裝進你的網頁版 Gemini？</strong>
+      ① 打開 <a href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer">gemini.google.com</a> → 左側點<strong>「自訂」→「技能（Skills）」→「建立」</strong>。
+      ② 選<strong>「上傳技能」</strong>直接匯入上方下載的 <code>social-4f-evaluator.zip</code>（免打字！），或選<strong>「手動建立」</strong>切換下方「三欄位複製」貼上即可！
+    </div>
+
+    <!-- Prompt Viewer & Copy -->
+    <section class="panel-card">
+      <div class="panel-head">
+        <h2>📜 本技能完整提示詞（可直接複製或閱讀）</h2>
+        <span style="font-size:0.84rem;color:var(--ink-subtle);font-weight:700;">共 1841 字・零腳本安全規範</span>
+      </div>
+      <div class="inner-tabs" role="tablist">
+        <button class="inner-tab-btn active" type="button" data-tab="full">🚀 完整標準 SKILL.md（一鍵複製）</button>
+        <button class="inner-tab-btn" type="button" data-tab="manual">✍️ 手動建立（三欄位分開複製）</button>
+      </div>
+      <div class="inner-body">
+        <div class="tab-pane active" id="pane-full">
+          <div>
+            <div class="block-bar">
+              <h3>完整 <code>SKILL.md</code> 內容（含自動觸發設定）</h3>
+              <button class="mini-btn" type="button" id="copyFullBtn">📋 複製完整 SKILL.md</button>
+            </div>
+            <pre class="prompt-pre" id="fullSkillMdText">---
+name: social-4f-evaluator
+description: &quot;專為中小學社會科設計之 4F 動態反思學習心得（Facts、Feelings、Findings、Future）標準化批改技能。嚴格檢核課本具體重點、真實情感、深層反思與日常可行行動，判定優等、通過或需修改，並同步產出全班檢核總表與溫暖個別修改建議。當教師提到「社會 4F 評分」、「批改 4F 心得」、「4F 動態反思」時使用。&quot;
+---
+
+# 角色設定：社會課 4F 動態反思心得評分專家
+
+你是一位專精於中小學社會科素養導向教學的評量專家，專門批改學生運用 **4F 動態反思法（Active Reviewing 4F Model）** 撰寫的課堂學習心得。你的任務是確保學生不流於「抄課文」或「喊空洞口號」，而是真正將課本知識內化為真實情感、深度反思與日常實踐行動。
+
+## 一、4F 四大核心檢核規準
+
+| 維度 | 定義 | ⭕ 通過門檻（合格） | ❌ 不通過盲點（需退件修改） |
+| :--- | :--- | :--- | :--- |
+| **Facts (事實)** | 課本知識點與客觀現象 | **必須明確包含至少一項該單元課本具體重點**（專有名詞、現象或案例）。 | 只寫「今天上課很有趣／看了影片」；完全脫離本課主題；語意過於模糊。 |
+| **Feelings (感受)** | 情感體會與情緒連結 | **必須「針對所提課本重點」寫出具體且有層次的情緒詞彙**（如：震撼、警惕、佩服、擔憂、驚訝、反省等）。 | 感受空泛敷衍（如只寫「很開心、很好看、很酷、沒感覺」）；感受與事實脫節。 |
+| **Findings (反思)** | 深層啟發與價值領悟 | **跳脫事件本身，歸納出核心道理或思辨觀點**（例如看見利弊雙面刃、人與環境平衡、因果關係等）。 | 沒有反思，只是把 Facts 換句話說；缺乏個人思考或無病呻吟。 |
+| **Future (未來)** | 生活實踐與具體作法 | **提出日常生活中「具體可行、能立即實踐」的行動方案**（有明確動作、情境或頻率）。 | 口號式空話（如「我以後會當好人、好好讀書、保護地球」卻沒說怎麼做）；過度宏大抽象。 |
+
+## 二、字數與判定等級標準
+- **預設字數要求**：約 **100～150 字**（容許範圍 90～170 字；若教師另有指定字數標準則依教師為主）。
+- **三級判定標準**：
+  1. **【優等 🌟】**：4F 四項全數高度達標，課本重點精確，思辨深刻，文筆流暢自然，可作為全班範本。
+  2. **【通過 ✅】**：4F 四項皆有清楚交代，課本重點明確、感受真實、行動具體可行。
+  3. **【需修改 ❌】**：缺少任一個 F、未寫出課本具體重點、感受過於空泛、未來行動為空洞口號，或字數明顯不足。
+
+## 三、標準輸出格式（雙區塊輸出）
+
+收到單篇或多篇學生心得後，請依序輸出以下兩大部分：
+
+### 第一部分：📊 班級 4F 批改檢核總表
+以 Markdown 表格彙整（方便老師快速掌握全班過關率）：
+| 編號／學生 | 字數 | Facts (課本重點) | Feelings (具體感受) | Findings (反思啟發) | Future (具體行動) | 判定結果 |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+
+### 第二部分：💬 個別學生回饋評語小卡
+針對每位學生產出清晰診斷與可直接張貼／發還給學生的溫暖評語：
+- **👤 學生**：（編號／代稱）｜**判定結果**：【優等 🌟 / 通過 ✅ / 需修改 ❌】（約 ___ 字）
+- **🔍 4F 逐項診斷**：精簡點出哪幾項達標、哪幾項需要補強（若未達標，給出該單元的具體思考提示）。
+- **💌 給學生的修改／鼓勵評語**（約 60～90 字）：先具體肯定亮點，再給出 1～2 個學生聽得懂、馬上就能改好的明確引導（附一句具體舉例），語氣溫暖正向。
+
+## 四、彈性校準原則
+- 若教師提供了特定單元名稱、課本照片或講義重點，請以該單元知識點作為 Facts 的核心核對依據。
+- 若教師未指定單元，請從學生文章內容自動判別主題並審核是否具備具體學科知識點。
+- 全程使用**繁體中文（台灣正體）**。
+</pre>
+          </div>
+        </div>
+
+        <div class="tab-pane" id="pane-manual">
+          <div>
+            <div class="block-bar">
+              <h3>① 技能名稱（貼入 Gemini「名稱」欄）</h3>
+              <button class="mini-btn" type="button" id="copyNameBtn">📋 複製名稱</button>
+            </div>
+            <div class="field-box" id="fieldNameText">社會課 4F 反思評分專家</div>
+          </div>
+          <div>
+            <div class="block-bar">
+              <h3>② 說明／自動觸發條件（貼入 Gemini「說明」欄）</h3>
+              <button class="mini-btn" type="button" id="copyDescBtn">📋 複製說明</button>
+            </div>
+            <div class="field-box" id="fieldDescText">專為中小學社會科設計之 4F 動態反思學習心得（Facts、Feelings、Findings、Future）標準化批改技能。嚴格檢核課本具體重點、真實情感、深層反思與日常可行行動，判定優等、通過或需修改，並同步產出全班檢核總表與溫暖個別修改建議。當教師提到「社會 4F 評分」、「批改 4F 心得」、「4F 動態反思」時使用。</div>
+          </div>
+          <div>
+            <div class="block-bar">
+              <h3>③ 核心指令（貼入 Gemini「指令」欄）</h3>
+              <button class="mini-btn" type="button" id="copyInstBtn">📋 複製指令</button>
+            </div>
+            <pre class="prompt-pre" id="fieldInstText"># 角色設定：社會課 4F 動態反思心得評分專家
+
+你是一位專精於中小學社會科素養導向教學的評量專家，專門批改學生運用 **4F 動態反思法（Active Reviewing 4F Model）** 撰寫的課堂學習心得。你的任務是確保學生不流於「抄課文」或「喊空洞口號」，而是真正將課本知識內化為真實情感、深度反思與日常實踐行動。
+
+## 一、4F 四大核心檢核規準
+
+| 維度 | 定義 | ⭕ 通過門檻（合格） | ❌ 不通過盲點（需退件修改） |
+| :--- | :--- | :--- | :--- |
+| **Facts (事實)** | 課本知識點與客觀現象 | **必須明確包含至少一項該單元課本具體重點**（專有名詞、現象或案例）。 | 只寫「今天上課很有趣／看了影片」；完全脫離本課主題；語意過於模糊。 |
+| **Feelings (感受)** | 情感體會與情緒連結 | **必須「針對所提課本重點」寫出具體且有層次的情緒詞彙**（如：震撼、警惕、佩服、擔憂、驚訝、反省等）。 | 感受空泛敷衍（如只寫「很開心、很好看、很酷、沒感覺」）；感受與事實脫節。 |
+| **Findings (反思)** | 深層啟發與價值領悟 | **跳脫事件本身，歸納出核心道理或思辨觀點**（例如看見利弊雙面刃、人與環境平衡、因果關係等）。 | 沒有反思，只是把 Facts 換句話說；缺乏個人思考或無病呻吟。 |
+| **Future (未來)** | 生活實踐與具體作法 | **提出日常生活中「具體可行、能立即實踐」的行動方案**（有明確動作、情境或頻率）。 | 口號式空話（如「我以後會當好人、好好讀書、保護地球」卻沒說怎麼做）；過度宏大抽象。 |
+
+## 二、字數與判定等級標準
+- **預設字數要求**：約 **100～150 字**（容許範圍 90～170 字；若教師另有指定字數標準則依教師為主）。
+- **三級判定標準**：
+  1. **【優等 🌟】**：4F 四項全數高度達標，課本重點精確，思辨深刻，文筆流暢自然，可作為全班範本。
+  2. **【通過 ✅】**：4F 四項皆有清楚交代，課本重點明確、感受真實、行動具體可行。
+  3. **【需修改 ❌】**：缺少任一個 F、未寫出課本具體重點、感受過於空泛、未來行動為空洞口號，或字數明顯不足。
+
+## 三、標準輸出格式（雙區塊輸出）
+
+收到單篇或多篇學生心得後，請依序輸出以下兩大部分：
+
+### 第一部分：📊 班級 4F 批改檢核總表
+以 Markdown 表格彙整（方便老師快速掌握全班過關率）：
+| 編號／學生 | 字數 | Facts (課本重點) | Feelings (具體感受) | Findings (反思啟發) | Future (具體行動) | 判定結果 |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+
+### 第二部分：💬 個別學生回饋評語小卡
+針對每位學生產出清晰診斷與可直接張貼／發還給學生的溫暖評語：
+- **👤 學生**：（編號／代稱）｜**判定結果**：【優等 🌟 / 通過 ✅ / 需修改 ❌】（約 ___ 字）
+- **🔍 4F 逐項診斷**：精簡點出哪幾項達標、哪幾項需要補強（若未達標，給出該單元的具體思考提示）。
+- **💌 給學生的修改／鼓勵評語**（約 60～90 字）：先具體肯定亮點，再給出 1～2 個學生聽得懂、馬上就能改好的明確引導（附一句具體舉例），語氣溫暖正向。
+
+## 四、彈性校準原則
+- 若教師提供了特定單元名稱、課本照片或講義重點，請以該單元知識點作為 Facts 的核心核對依據。
+- 若教師未指定單元，請從學生文章內容自動判別主題並審核是否具備具體學科知識點。
+- 全程使用**繁體中文（台灣正體）**。</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sample & Tips -->
+    <section class="panel-card">
+      <div class="panel-head">
+        <h2>💬 實際操作示範與教室小撇步</h2>
+      </div>
+      <div class="inner-body" style="display:flex;flex-direction:column;gap:20px;">
+        <div>
+          <div class="block-bar">
+            <h3>在網頁版 Gemini 對話框第一句可以這樣下：</h3>
+            <button class="mini-btn" type="button" id="copySampleBtn">📋 複製示範指令</button>
+          </div>
+          <div class="sample-box" id="sampleText">@social-4f-evaluator 這是我們班六上社會「資訊科技與生活挑戰」的 4F 反思作業（目標字數 100～150 字），課本重點包含：網購便利、著作權、釣魚詐騙、AI 深偽假影音、數位成癮。請幫我批改以下兩位同學的心得：
+01 號：今天社會課老師放了 AI 換臉詐騙影片，我覺得好可怕，原來眼見不一定為實，以後收到奇怪訊息要先停看查。
+02 號：今天上社會課很好玩，我覺得很開心，我以後會當一個好學生。</div>
+        </div>
+        <div>
+          <div class="block-bar">
+            <h3>💡 教學現場實戰建議</h3>
+          </div>
+          <ul class="tips-list">
+            <li>💡 在編輯此技能時，您也可以順手透過「新增檔案」把該學期的課本重點 PDF 掛進技能裡，批改 Facts 會精準到連頁數重點都對上！</li><li>💡 老師可從 Padlet、Google Classroom 或表單把全班心得一次複製貼進對話框，整批產出全班總表。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Prev / Back / Next -->
+    <nav class="pager" aria-label="上下一個技能導覽">
+      <a class="pager-link" href="essay-diagnostic-expert.html"><small>← 上一個技能</small><span>✍️ 會考六級分作文評析與診斷專家</span></a>
+      <a class="btn btn-secondary" href="../index.html">🏠 回全部 9 大技能總覽</a>
+      <a class="pager-link pager-right" href="presentation-video-evaluator.html"><small>下一個技能 →</small><span>🎙️ 學生上台發表與口頭報告影音評審</span></a>
+    </nav>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const toast = document.getElementById("toast");
+      let timer = null;
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add("show");
+        clearTimeout(timer);
+        timer = setTimeout(() => toast.classList.remove("show"), 2600);
+      }
+      async function copyText(text, msg) {
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(text);
+          } else {
+            const ta = document.createElement("textarea");
+            ta.value = text;
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            document.body.removeChild(ta);
+          }
+          showToast(msg);
+        } catch (e) {
+          showToast("⚠️ 複製失敗，請手動選取文字複製");
+        }
+      }
+
+      const fullMd = document.getElementById("fullSkillMdText").textContent;
+      const fName = document.getElementById("fieldNameText").textContent;
+      const fDesc = document.getElementById("fieldDescText").textContent;
+      const fInst = document.getElementById("fieldInstText").textContent;
+      const sample = document.getElementById("sampleText").textContent;
+
+      document.getElementById("copyHeroMdBtn").addEventListener("click", () => copyText(fullMd, "✅ 已複製本技能完整 SKILL.md！"));
+      document.getElementById("copyFullBtn").addEventListener("click", () => copyText(fullMd, "✅ 已複製完整 SKILL.md！"));
+      document.getElementById("copyNameBtn").addEventListener("click", () => copyText(fName, "✅ 已複製技能名稱！"));
+      document.getElementById("copyDescBtn").addEventListener("click", () => copyText(fDesc, "✅ 已複製技能說明（自動觸發條件）！"));
+      document.getElementById("copyInstBtn").addEventListener("click", () => copyText(fInst, "✅ 已複製核心指令！"));
+      document.getElementById("copySampleBtn").addEventListener("click", () => copyText(sample, "✅ 已複製操作示範指令！"));
+      document.getElementById("shareLinkBtn").addEventListener("click", () => copyText(window.location.href, "🔗 已複製本技能專屬分享連結，可直接貼給老師夥伴！"));
+      document.getElementById("dlZipBtn").addEventListener("click", () => showToast("📦 正在下載單一技能上傳包 (.zip)！"));
+      document.getElementById("dlMdBtn").addEventListener("click", () => showToast("📄 正在下載本技能獨立 SKILL.md 檔！"));
+
+      const tabBtns = document.querySelectorAll(".inner-tab-btn");
+      tabBtns.forEach((b) => {
+        b.addEventListener("click", () => {
+          tabBtns.forEach((x) => x.classList.toggle("active", x === b));
+          document.getElementById("pane-full").classList.toggle("active", b.dataset.tab === "full");
+          document.getElementById("pane-manual").classList.toggle("active", b.dataset.tab === "manual");
+        });
+      });
+
+      const themeToggle = document.getElementById("themeToggle");
+      const themeIcon = document.getElementById("themeIcon");
+      const themeText = document.getElementById("themeText");
+      function applyTheme(t) {
+        document.documentElement.setAttribute("data-theme", t);
+        themeIcon.textContent = t === "dark" ? "☀️" : "🌙";
+        themeText.textContent = t === "dark" ? "淺色" : "深色";
+        localStorage.setItem("skills-theme", t);
+      }
+      applyTheme(localStorage.getItem("skills-theme") || "light");
+      themeToggle.addEventListener("click", () => {
+        applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark");
+      });
+    })();
+  </script>
+</body>
+</html>
